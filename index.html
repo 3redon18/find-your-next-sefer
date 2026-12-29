@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Find your next sefer</title>
+<meta name="description" content="Answer 10 or 25 quick questions and get matched to your next sefer, out of more than 200.">
+<link rel="canonical" href="https://3redon18.github.io/find-your-next-sefer/">
+<meta property="og:type" content="website"><meta property="og:title" content="Find your next sefer"><meta property="og:description" content="Answer 10 or 25 quick questions and get matched to your next sefer, out of more than 200."><meta property="og:url" content="https://3redon18.github.io/find-your-next-sefer/"><meta property="og:image" content="https://3redon18.github.io/find-your-next-sefer/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5c1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='2' fill='%235c1420'/%3E%3Crect x='9' y='6' width='15' height='20' fill='none' stroke='%23f3cf7a' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1012);--ink:light-dark(#241417,#f6ecec);--soft:light-dark(#6a5357,#c9b1b4);--line:light-dark(#d9cbcd,#523338);--wall:#5c1420;--act:light-dark(#8c1c30,#f0a3ad);--tint:light-dark(#f8eef0,#34191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{background:#5c1420;color:#fff;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden}
+#cv{display:block;width:100%;height:100%;cursor:pointer}
+.sc{position:relative;pointer-events:none;min-height:150vh;padding:0 max(20px,5vw)}
+.sc>.v{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}
+.sc h1,.sc h2{font-size:clamp(38px,6.4vw,76px);margin:0;outline:0}
+.sc p{font-size:19px;margin:14px 0 0;max-width:38ch;text-wrap:balance;color:#fbe4e7}
+#s0{min-height:130vh}#s0>div{align-items:center;justify-content:center;text-align:center}
+#s1>div{justify-content:center;max-width:46%}
+#s2>div,#s3>div{padding-top:9vh;align-items:center;text-align:center}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+#home button{pointer-events:auto}
+.go button{min-height:54px;padding:10px 26px;border-radius:8px;border:2px solid #f3cf7a;font-weight:700;font-size:18px;background:#5c1420;color:#fff;transition:transform .2s}
+.go .p{background:#f3cf7a;color:#3b0c14}.go button:hover,.pick button:hover{transform:translateY(-3px)}
+#home button:focus-visible{outline-color:#fff}
+#s4{min-height:0;height:100vh;height:100svh;min-height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(820px,100%);margin-top:26px}
+.pick button{display:flex;flex-direction:column;justify-content:flex-start;text-align:start;border:0;border-radius:12px;padding:24px;background:#fff;color:#241417;transition:transform .2s;box-shadow:0 10px 0 #3b0c14}
+.pick button+button{background:#f3cf7a}
+.pick b{display:block;font:700 30px/1.1 "Frank Ruhl Libre",Georgia,serif}.pick em{display:block;font-style:normal;font-weight:700;margin:6px 0 10px;color:#8c1c30}.pick span{display:block}
+#hb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}#s4 .res{min-height:48px;background:#5c1420;border:2px solid #fff;color:#fff;border-radius:8px;padding:8px 20px;font-weight:700}
+#tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;color:#241417;border-radius:8px;padding:10px 16px;text-align:center;pointer-events:none;transition:opacity .25s;opacity:0}
+#tip.on{opacity:1}
+@media(max-width:600px){#s1>div{max-width:none;justify-content:flex-start;padding-top:9vh}.sc p{font-size:17px}.pick{gap:16px;grid-template-columns:minmax(0,1fr)}.pick button{padding:14px 18px}.pick b{font-size:25px}.pick span{font-size:15px;line-height:1.4}.pick em{margin:3px 0 5px}#s4{min-height:640px}}
+</style>
+<div id="home">
+<div id="stage"><canvas id="cv" role="img" aria-label="Dozens of sefarim floating, spinning, sorting into piles and settling on a shelf as you scroll"></canvas><div id="tip" role="status"></div></div>
+<section class="sc" id="s0"><div class="v"><h1 id="ht" tabindex="-1">Find your next sefer</h1><p>Answer a few questions and one of these comes down for you.</p><div class="go"><button class="p" data-m="q">Quick match</button><button data-m="c">Comprehensive match</button></div><p>Tap a sefer to spin it, or scroll to sort them out.</p></div></section>
+<section class="sc" id="s1"><div class="v"><h2>214 sefarim is a lot to choose from</h2><p>Mussar, halacha, Gemara, chassidus, Tanach. Good luck picking from the middle of this.</p></div></section>
+<section class="sc" id="s2"><div class="v"><h2>So your answers sort them</h2><p>By topic, level, time and the kind of writing you enjoy.</p></div></section>
+<section class="sc" id="s3"><div class="v"><h2>Then one comes off the shelf</h2><p>With where to start and a daily pace.</p></div></section>
+<section class="sc" id="s4"><h2>How well should we get to know you?</h2><div class="pick">
+<button data-m="q"><b>Quick match</b><em>10 questions, about 2 minutes</em><span>Covers topic, level, time and style. Good when you just want to start learning.</span></button>
+<button data-m="c"><b>Comprehensive match</b><em>25 questions, about 5 minutes</em><span>Adds your background, your mesorah, what’s on your mind and what you’ve had enough of. You also get a learning profile.</span></button></div>
+<div id="hb"><button class="res" id="cont" hidden></button><button class="res" data-lib>Browse the library and mark what you’ve learned</button></div></section>
+</div>
+<style>
+#lib{min-height:100vh}#lh{background:var(--wall);color:#fff;padding:26px max(16px,5vw)}#lh>div,#lb{max-width:1080px;margin:auto}#lh .nav{justify-content:flex-start;margin-top:14px}#lh .nav button{color:#fff;min-height:44px;padding:4px 18px;border:1.5px solid #f3d6da;border-radius:8px;background:none;font-weight:700}#lh .nav .p{background:#f3cf7a;color:#3b0c14;border-color:#f3cf7a}
+#lh p{margin:6px 0 0;color:#f3d6da;max-width:62ch}#lh h1{outline:0}
+#lb{padding:22px 0 56px;width:calc(100% - max(32px,10vw))}
+#ls{width:100%;min-height:50px;padding:8px 16px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px}#ls:focus{outline:3px solid var(--act);outline-offset:1px}
+#lt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#lt button{min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:22px;background:none;font-weight:600}#lt button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--bg)}
+#lc{color:var(--soft);margin:0 0 6px}
+#ll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+.bk{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.bk>i{height:100%;min-height:52px;border-radius:2px;box-shadow:inset 0 5px 0 -2px #e2bd6c}
+.bk summary{cursor:pointer;list-style:none}.bk summary::-webkit-details-marker{display:none}.bk summary b{display:block;font:700 20px/1.2 "Frank Ruhl Libre",Georgia,serif}.bk summary span{display:block;font-size:15px;color:var(--soft)}.bk summary em{font-style:normal;color:var(--act);font-size:15px;font-weight:700}
+.bk p{margin:8px 0 0;font-size:16px}
+.bk label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}.bk input{width:22px;height:22px;accent-color:var(--act);margin:0}
+@media(max-width:760px){#ll{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="lib" hidden><div id="lh"><div><h1 id="lbt" tabindex="-1">The library</h1><p>Check off what you’ve already learned and the quiz will only suggest sefarim that are new to you.</p><div class="nav"><button class="p" id="lback">Done</button></div></div></div>
+<div id="lb"><label for="ls" style="font-weight:700;display:block;margin-bottom:6px">Search by title, author or topic</label><input id="ls" type="search" autocomplete="off"><div id="lt"></div><p id="lc" aria-live="polite"></p><div id="ll"></div></div></div>
+<div id="app" hidden>
+<style>
+header{background:var(--wall);color:#fff;padding:26px max(16px,5vw) 0}
+header>div,main>section{max-width:1080px;margin:auto}
+h1{font-size:clamp(32px,5vw,46px)}
+#tb{display:flex;justify-content:space-between;align-items:start;gap:16px}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}.nav button{min-height:44px;padding:4px 18px;border:1.5px solid #f3d6da;border-radius:8px;background:none;color:#fff;font-weight:700}
+@media(max-width:600px){#tb h1{font-size:26px}}
+header p{margin:6px 0 22px;color:#f3d6da}
+#shelf{display:flex;align-items:flex-end;gap:3px;height:226px;padding-top:18px;overflow-x:auto;border-bottom:14px solid #a8713f;scrollbar-width:thin;scrollbar-color:#e2bd6c #5c1420}
+.sp{flex:0 0 38px;border:0;padding:12px 0;border-radius:3px 3px 0 0;color:#f7e3b0;display:grid;place-items:center;overflow:hidden;transition:transform .4s,opacity .4s;box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0003;position:relative}
+.sp::before,.sp::after{content:"";position:absolute;inset-inline:0;height:3px;background:#e2bd6c}
+.sp::before{top:9px}.sp::after{bottom:9px}
+.sp span{writing-mode:vertical-rl;font:700 17px/1 "Frank Ruhl Libre",serif;font-size:min(17px,var(--z));white-space:nowrap}
+.sp span{pointer-events:none}.sp:disabled{cursor:default}
+.sp:focus-visible{outline-color:#fff}
+.sp.on{transform:translateY(-14px)}
+@media(max-width:760px){#shelf{height:200px}.sp{flex-basis:33px;max-height:166px}.sp span{font-size:min(15px,var(--z))}}
+</style>
+<header><div><div id="tb"><h1>Find your next sefer</h1><div class="nav"><button id="toHome">Home</button><button data-lib>Library</button></div></div><p id="sub">Ten questions. The shelf narrows as you answer.</p><div id="shelf"></div></div></header>
+<style>
+main{padding:28px max(16px,5vw) 56px}
+#bar{display:flex;gap:5px;margin-bottom:8px}#bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}#bar i.d{background:var(--act)}
+.meta{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--soft)}
+.meta>span+span{white-space:nowrap;flex:none;margin-inline-start:12px}.txt{background:none;border:0;min-height:44px;padding:0 4px;color:var(--act);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+h2{font-size:clamp(26px,4vw,36px);margin:6px 0 18px;outline:0}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#opts button{text-align:start;min-height:64px;padding:12px 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
+#opts button:hover{border-color:var(--soft)}#opts button[aria-pressed=true]{border-color:var(--act);background:var(--tint)}
+@media(max-width:600px){#opts{grid-template-columns:minmax(0,1fr)}#opts button{min-height:54px}}
+#res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px}
+@media(max-width:760px){#res{grid-template-columns:minmax(0,1fr)}}
+#he{font:700 clamp(40px,8vw,64px)/1.05 "Frank Ruhl Libre",serif;color:var(--act);text-align:start}
+#res h2{margin:4px 0 2px}#res h3{font-size:21px;margin:22px 0 6px}#res p{margin:0;max-width:62ch}
+#by{color:var(--soft)}
+#why{margin:0;padding-inline-start:20px}#why li{margin:4px 0}
+#shb{background:var(--tint);border-radius:10px;padding:18px 20px;margin-bottom:28px!important;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}#shb p{margin:0;flex:1 1 280px}#shb button,#sd button{min-height:48px;padding:8px 20px;border-radius:8px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700}#shb button,#sd .p{background:var(--act);color:var(--bg)}
+#sd{width:min(820px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink);overflow:auto}#sd::backdrop{background:#1a0509cc}#sdh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}#sd h2{margin:0;font-size:28px}
+#sdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}#pic{display:block;width:100%;height:auto;border-radius:8px;-webkit-touch-callout:default}#sdb{display:flex;flex-direction:column;gap:10px}#sdb label{font-weight:700}#lk{min-height:48px;width:100%;padding:8px 12px;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:1.5px solid var(--line);border-radius:8px}#sd .note{margin:4px 0 0}#sm{min-height:1.5em;font-weight:700}
+@media(max-width:600px){#sdg{grid-template-columns:minmax(0,1fr)}#sdb{order:-1}}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.act button{min-height:48px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700}
+.act .p{background:var(--act);color:var(--bg)}
+#next button{display:block;width:100%;text-align:start;padding:14px 16px;margin-bottom:10px;border:0;border-radius:8px;background:var(--tint)}
+#next b{display:block;font:700 20px/1.2 "Frank Ruhl Libre",serif}
+#pb{display:grid;gap:7px;margin-top:8px}#pb div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}#pb i{display:block;height:14px;border-radius:3px;background:var(--act)}
+aside h3:first-child{margin-top:0!important}
+.note{font-size:15px;color:var(--soft)}
+</style>
+<main>
+<section id="quiz"><div id="bar"></div><div class="meta"><span id="n"></span><span><button class="txt" id="back">Back</button> <button class="txt" id="skip">Skip</button></span></div><h2 id="q" tabindex="-1"></h2><div id="opts"></div></section>
+<section id="shb" hidden><p><b>Someone shared their match with you.</b> Want to see which sefer comes down for you?</p><button id="mine">Find my own match</button></section>
+<section id="res" hidden><div>
+<div id="he" lang="he"></div><h2 id="en" tabindex="-1"></h2><p id="by"></p>
+<h3>What it is</h3><p id="what"></p>
+<div id="prof" hidden><h3 id="hp">Your learning profile</h3><div id="pb"></div></div><div id="whyb"><h3 id="hw">Why it fits you</h3><ul id="why"></ul></div>
+<h3>Where to start</h3><p id="start"></p>
+<h3 id="hc">Your pace</h3><p id="pace"></p>
+<div class="act"><button class="p" id="share">Share my result</button><button id="had">I’ve learned this one</button><button id="more">Answer 15 more for a closer match</button><button id="edit">Change answers</button><button id="again">Start over</button><button id="put">Put learned sefarim back</button></div>
+</div><aside><h3 id="nh">Also a strong match</h3><div id="next"></div><p class="note">The shelf is now in order of fit, best first. Scroll it and tap any spine to read about it.</p><p class="note" style="margin-top:12px!important">This quiz weighs taste, level and time. A rav or rebbi who knows you can weigh the rest, especially for practical halacha.</p></aside></section>
+</main></div>
+<dialog id="sd" aria-labelledby="sdt"><div id="sdh"><h2 id="sdt">Share your result</h2><button id="sdx">Close</button></div>
+<div id="sdg"><div><img id="pic" alt="Picture of your result"><p class="note">Press and hold the picture, or right-click it, to save or send it.</p></div>
+<div id="sdb"><label for="lk">Link to this result</label><input id="lk" readonly><button class="p" id="ss" hidden>Send to someone</button><button class="p" id="cl">Copy link</button><button id="cp">Copy picture</button><button id="sv" hidden>Save picture</button><button id="ct">Copy as text</button><p id="sm" class="note" role="status"></p><p class="note">Anyone who opens the link sees this sefer, the runners-up and the answers behind them.<span id="mn"> Your answer to “What’s on your mind lately?” is left out.</span></p></div></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),C=['#1f3a5f','#7a4a22','#20484a','#3d2b56','#9a3324','#33363d'];
+// id, Hebrew, English, author, tags, level 1-4, size 1-3, description, start
+const S=[
+['my','מסילת ישרים','Mesillas Yesharim','Rav Moshe Chaim Luzzatto (Ramchal), 1740',{mus:3,steps:3,ach:2,short:1},2,1,'A ladder of character growth, one rung at a time, from watchfulness up to holiness. Every chapter says what the trait is, how to get it, and what gets in the way.','The introduction, then chapter 1 on a person’s purpose in the world. Read slowly; it was written to be reviewed.'],
+['dh','דרך ה׳','Derech Hashem','Rav Moshe Chaim Luzzatto (Ramchal), 18th century',{has:3,steps:3,ach:2,mys:1},2,1,'An ordered map of Jewish belief: why the world was created, hashgachah, the soul, prophecy, and what mitzvos accomplish.','Part 1, chapter 1. Go in order, since each section builds on the last.'],
+['kz','כוזרי','Kuzari','Rav Yehuda Halevi, 12th century',{has:3,talk:3,ris:2,story:1},2,2,'A king searching for the truth questions a philosopher, a Christian, a Muslim, and then a Jewish scholar. The conversation defends Torah through history and experience, not only logic.','Ma’amar 1, straight from the king’s dream.'],
+['ch','חובות הלבבות','Chovos HaLevavos','Rabbeinu Bachya ibn Pakuda, 11th century',{mus:3,has:2,ris:3,arg:1,rat:1},3,2,'The duties no one can see: trust, gratitude, humility, love of Hashem. It treats the inner life as seriously as the outer mitzvos.','Sha’ar HaBitachon, the gate of trust. Many people learn it first and on its own.'],
+['sp','שמונה פרקים','Shemoneh Perakim','Rambam, 12th century',{mus:2,has:2,rat:3,ris:3,arg:1,short:3},2,1,'The Rambam’s eight-chapter introduction to Pirkei Avos, on the soul, balance, free will, and healthy character.','Chapter 1, then take chapter 4 on the middle path slowly.'],
+['mn','מורה נבוכים','Moreh Nevuchim','Rambam, 12th century',{has:3,rat:3,ris:3,arg:3},4,3,'The Rambam’s guide for someone committed to Torah and troubled by philosophy. Demanding, layered, and often debated.','The opening letter and introduction. Learn it with a teacher if you can.'],
+['av','פרקי אבות','Pirkei Avos with Rabbeinu Yonah','Mishnah, with a 13th-century commentary',{mus:3,chz:3,short:3,fam:3,ris:1},1,1,'Short teachings of Chazal on how to live, opened up by a warm and practical commentary.','Chapter 1, one mishnah at a sitting. It suits a Shabbos table.'],
+['ot','ארחות צדיקים','Orchos Tzaddikim','Author unknown, around the 15th century',{mus:3,ris:1,short:1,steps:1,story:1},1,2,'A gate for each character trait, showing how the same trait can build you or wreck you.','The gate of pride, which comes first, or skip to the trait you’re working on.'],
+['me','מכתב מאליהו','Michtav MeEliyahu','Rav Eliyahu Dessler, 20th century',{mus:2,has:3,mod:3,arg:2},2,2,'Essays that join mussar, chassidus, and psychology. Known for its ideas on giving, free choice, and what we call nature.','Kuntres HaChesed in volume 1, on givers and takers.'],
+['nl','אגרות צפון','The Nineteen Letters','Rav Samson Raphael Hirsch, 1836',{has:3,mod:3,talk:3,short:2,rat:1},1,1,'A series of letters answering a young man who doubts that Judaism still has something to say. Brief, eloquent, and surprisingly current.','Letter 1, which is the doubter’s own case. Then read one letter at a time.'],
+['ta','תניא','Tanya','Rav Shneur Zalman of Liadi, 1796',{chs:3,mys:3,steps:2,ach:2,mus:1},3,1,'The foundational work of Chabad chassidus, about the inner struggle of ordinary people and how closeness to Hashem is within reach.','Likkutei Amarim, chapter 1, with a good commentary or a shiur.'],
+['nh','נפש החיים','Nefesh HaChaim','Rav Chaim of Volozhin, 1824',{chs:1,has:2,mys:3,ach:3,arg:2,gem:1},3,1,'The student of the Vilna Gaon on the power of a person’s actions, the depth of tefillah, and Torah learning at the center of everything.','Gate 4, on Torah lishmah. It’s the most accessible section.'],
+['sm','סיפורי מעשיות','Sippurei Maasiyos','Rebbe Nachman of Breslov, 1815',{chs:3,story:3,mys:2,ach:1,fam:1,fire:2},1,1,'Rebbe Nachman’s tales of lost princesses, kings, and beggars, with layers of meaning beneath each one.','The Lost Princess, the first and one of the shortest.'],
+['se','שפת אמת','Sfas Emes','Rav Yehudah Aryeh Leib Alter of Ger, 19th century',{chs:3,tan:2,mys:2,mod:1,ach:1,short:3,fam:1,fire:2},3,3,'Dense, luminous pieces on the parsha and Yamim Tovim that keep returning to the hidden point of holiness in everything.','This week’s parsha. Take one short piece and stay with it.'],
+['rb','רמב״ן על התורה','Ramban on the Torah','Rav Moshe ben Nachman, 13th century',{tan:3,ris:3,arg:2,mys:1},3,3,'He argues with Rashi and Ibn Ezra, reads the story with real psychological depth, and hints at secrets beneath it.','This week’s parsha: learn Rashi first, then see where the Ramban disagrees.'],
+['sh','ספר שמואל','Sefer Shmuel with Radak','Nach, with a 12th to 13th-century commentary',{tan:3,story:3,chz:1,ris:1,fam:2},2,1,'Chanah, Shaul, David, and Yonasan: one of the great narratives of Tanach, with a commentary that keeps the plain meaning clear.','Perek 1. A perek a day finishes both halves in under two months.'],
+['hc','ספר החינוך','Sefer HaChinuch','Author unknown, 13th century',{hal:2,tan:2,has:2,ris:2,steps:2,short:3,fam:2},2,3,'All 613 mitzvos in the order of the parshiyos, each with its source, a reason, and the main laws.','The mitzvos in this week’s parsha. When a parsha has none, go back to mitzvah 1.'],
+['ks','קיצור שולחן ערוך','Kitzur Shulchan Aruch','Rav Shlomo Ganzfried, 1864',{hal:3,rules:3,ach:2,short:3},1,2,'Everyday halacha in brief, clear paragraphs. Use an edition with notes, since practice sometimes follows other rulings.','Siman 1, or the simanim for the next Yom Tov.'],
+['mb','משנה ברורה','Mishnah Berurah','Rav Yisrael Meir Kagan (the Chofetz Chaim), 1884–1907',{hal:3,rules:2,mod:1,ach:2,arg:1},3,3,'The standard guide to daily, Shabbos, and Yom Tov halacha for much of the Ashkenazi world, with the reasoning alongside the rulings.','Volume 3 on Shabbos if you want what you’ll use weekly, or siman 1 to go in order.'],
+['ms','משניות','Mishnayos with Bartenura','Rabbi Yehudah HaNasi, with a 15th-century commentary',{gem:3,hal:2,chz:3,short:3,rules:2},2,3,'The backbone of Torah Sheb’al Peh in small, finishable units. Two mishnayos a day adds up quickly.','Maseches Berachos: nine perakim on Shema, tefillah, and berachos.'],
+['mk','מסכת מכות','Gemara Makkos','Talmud Bavli, with Rashi',{gem:3,chz:3,arg:3},3,2,'A short masechta with a full range: witnesses, cities of refuge, sharp logic, and a famous aggadah to close.','Daf 2a, on false witnesses. A chavrusa helps a lot.'],
+['kt','קצות החושן','Ketzos HaChoshen','Rav Aryeh Leib HaKohen Heller, 1788',{gem:3,arg:3,ach:3,hal:1},4,3,'Brilliant, compact analysis on Choshen Mishpat that shaped how yeshivos think about monetary law.','Choose a siman tied to a sugya you already know, and learn that Gemara first.'],
+['st','שערי תשובה','Shaarei Teshuvah','Rabbeinu Yonah of Gerona, 13th century',{mus:3,ris:3,steps:2,fire:1},2,1,'The classic guide to teshuvah, laying out what real change involves and how to go about it. Many learn it in Elul, but it works all year.','Gate 1, on the elements of teshuvah.'],
+['td','תומר דבורה','Tomer Devorah','Rav Moshe Cordovero, 16th century',{mus:3,mys:3,ach:1,short:2},2,1,'How a person can live by Hashem’s own traits of mercy, beginning with the thirteen in Michah. A small book with a very high standard of kindness.','Chapter 1, taking one of the thirteen traits at a time.'],
+['cn','חשבון הנפש','Cheshbon HaNefesh','Rav Menachem Mendel Lefin of Satanov, 1808',{mus:3,steps:3,rules:3,rat:1},2,1,'A hands-on system for changing habits: thirteen traits, one week of focus on each, and a daily record of how it went.','The opening sections on the method, then choose your first trait.'],
+['cc','חפץ חיים','Chofetz Chaim','Rav Yisrael Meir Kagan, 1873',{hal:3,mus:2,rules:3,steps:1,ach:1},2,1,'The laws of lashon hara and rechilus, set out clearly enough to use in conversation the same day.','Hilchos Lashon Hara, klal 1. Two or three paragraphs a day is plenty.'],
+['ac','אהבת חסד','Ahavas Chesed','Rav Yisrael Meir Kagan (the Chofetz Chaim), 1888',{mus:3,hal:2,ach:2,fam:1},1,1,'Both the laws and the spirit of kindness, including lending, hosting, and visiting the sick.','Part 2, on the greatness of chesed. Return to the loan laws afterward.'],
+['as','עלי שור','Alei Shur','Rav Shlomo Wolbe, 20th century',{mus:3,mod:3,steps:2,has:1},3,3,'Guidance on growing up spiritually, with a rare understanding of psychology. It includes practical exercises.','Volume 1, from the beginning, ideally in a small group.'],
+['ss','שיחות מוסר','Sichos Mussar','Rav Chaim Shmulevitz, 20th century',{mus:3,mod:3,tan:1,gem:1,short:1,story:1},2,2,'Talks by the Mirrer Rosh Yeshivah that draw sharp insight into people from Tanach and Gemara.','Any talk whose title catches you. Each stands alone.'],
+['ma','מדרגת האדם','Madreigas HaAdam','Rav Yosef Yozel Horowitz of Novardok, early 20th century',{mus:3,fire:3,mod:1,arg:1},3,2,'Fierce, uncompromising mussar on courage, trust in Hashem, and breaking free of what other people think.','The first essay, or go straight to the one on bitachon.'],
+['ir','אגרת הרמב״ן','Iggeres HaRamban','Rav Moshe ben Nachman, 13th century',{mus:3,ris:3,short:3,talk:2},1,1,'A one-sitting letter from the Ramban to his son about anger, humility, and speaking gently. Many people review it every week.','Read the entire letter once, then take a line a day.'],
+['py','פלא יועץ','Pele Yoetz','Rav Eliezer Papo, 1824',{mus:3,short:3,rules:2,ach:2,fam:1},2,2,'Practical, kind advice arranged by topic from alef to tav, written by a Sephardic rav who knew real life.','Look up a topic you’re dealing with now.'],
+['hs','ספר חסידים','Sefer Chassidim','Rav Yehuda HaChassid, 12th to 13th century',{mus:2,ris:3,story:2,short:3,hal:1,mys:1},2,3,'Hundreds of short, unusual passages from medieval Ashkenaz on piety, honesty, and daily conduct, often with a story.','Dip in anywhere, but ask before acting on its unusual practices.'],
+['ed','אמונות ודעות','Emunos VeDeos','Rav Saadiah Gaon, 10th century',{has:3,rat:3,arg:3,steps:2},4,2,'The first great systematic work of Jewish philosophy, reasoning through creation, free will, and reward.','The introduction, on how we know what we know.'],
+['ik','ספר העיקרים','Sefer HaIkkarim','Rav Yosef Albo, 15th century',{has:3,ris:3,rat:2,steps:3},3,2,'What must a Jew believe, and why those things? A clear investigation into the roots of faith.','Ma’amar 1, on what counts as a fundamental principle.'],
+['dt','דעת תבונות','Daas Tevunos','Rav Moshe Chaim Luzzatto (Ramchal), 18th century',{has:3,talk:3,mys:3,ach:2},3,1,'A dialogue between the soul and the intellect about why Hashem runs the world as He does, and where history is heading.','The opening exchange, after some Derech Hashem if possible.'],
+['eb','אמונה ובטחון','Emunah U’Bitachon','Rav Avraham Yeshaya Karelitz (the Chazon Ish), 20th century',{has:3,mus:2,mod:3,hal:1,short:1},3,1,'A slim, exacting work that challenges popular ideas about trust in Hashem and ties character to halacha.','Chapter 2, the famous one on what bitachon really means.'],
+['hv','חורב','Horeb','Rav Samson Raphael Hirsch, 1837',{has:3,hal:2,mod:2,steps:2,ach:1},1,3,'The meaning behind the mitzvos, written for thoughtful young people who want reasons as well as rules.','The section on Shabbos.'],
+['no','נתיבות עולם','Nesivos Olam','Maharal of Prague, 16th century',{mus:2,has:2,chz:2,ach:3,arg:1},3,3,'Paths through Torah, kindness, truth, and more, uncovering deep structure in the sayings of Chazal.','Nesiv HaTorah, or the path of a trait that interests you.'],
+['gh','גבורות ה׳','Gevuros Hashem','Maharal of Prague, 1582',{has:3,tan:2,chz:2,ach:3,fam:1},3,2,'A deep exploration of Yetzias Mitzrayim and the Haggadah. Excellent in the months before Pesach.','The introductions, or the chapters on the Haggadah.'],
+['nz','נצח ישראל','Netzach Yisrael','Maharal of Prague, 16th century',{has:3,his:3,chz:2,ach:3},3,2,'Why is there exile, and why will there be redemption? The Maharal on the meaning of Jewish history.','Chapter 1, which explains exile through its opposite.'],
+['oh','אורות התשובה','Oros HaTeshuvah','Rav Avraham Yitzchak HaKohen Kook, 1925',{has:2,mod:3,fire:3,mys:2,short:1,mus:1},3,1,'Teshuvah as a joyful force running through a person, a people, and the entire world. Poetic and hopeful.','The introduction and first three short chapters.'],
+['lm','איש האמונה','The Lonely Man of Faith','Rav Joseph B. Soloveitchik, 1965',{has:3,mod:3,arg:2,rat:1,tan:1},1,1,'Two portraits of Adam in Bereishis become a searching essay on faith and loneliness in the modern world. Written in English.','Read Bereishis 1 and 2 side by side first, then the opening section.'],
+['kl','קדושת לוי','Kedushas Levi','Rav Levi Yitzchak of Berditchev, 18th century',{chs:3,tan:2,fire:3,fam:2,ach:2},2,3,'Warm chassidus on the parsha from the rebbe famous for defending the Jewish people before Hashem.','This week’s parsha, or the section on Chanukah or Purim in season.'],
+['ne','נועם אלימלך','Noam Elimelech','Rav Elimelech of Lizhensk, 1788',{chs:3,mys:3,tan:1,ach:2,fire:1},3,3,'A central work of early chassidus on the parsha, focused on the tzaddik and on purity of intention.','The Tzetl Katan, a short list of daily practices printed with it.'],
+['lk','ליקוטי מוהר״ן','Likutei Moharan','Rebbe Nachman of Breslov, 1808',{chs:3,mys:3,fire:3,arg:1,ach:1},4,3,'Rebbe Nachman’s main teachings, leaping between ideas in ways that reward patience and heart.','Part 1, Torah 282 (Azamra), on finding the good point in yourself and others.'],
+['lt','ליקוטי תפילות','Likutei Tefillos','Rav Nosson of Breslov, 19th century',{tef:3,chs:2,fire:3,ach:1,mys:1},2,3,'Raw, personal prayers that turn Rebbe Nachman’s teachings into words you can actually say.','The first tefillah, read aloud and slowly.'],
+['tr','צוואת הריב״ש','Tzavaas HaRivash','Teachings attributed to the Baal Shem Tov and his circle, 1793',{chs:3,tef:2,short:3,ach:1,rules:1},2,1,'Brief instructions on attachment to Hashem, joy, and davening with life. A direct view of early chassidus.','The first few teachings, one a day.'],
+['ns','נתיבות שלום','Nesivos Shalom','Rav Sholom Noach Berezovsky of Slonim, 20th century',{chs:3,mod:3,tan:1,mus:1,fam:1,steps:1},2,3,'Clear, encouraging chassidus for our time on the parsha, Shabbos, Yom Tov, and avodah.','The volume on this week’s Chumash, or the essays on Shabbos.'],
+['ak','אש קודש','Aish Kodesh','Rav Kalonymus Kalman Shapira of Piaseczno, 1939–1942',{chs:3,mod:3,fire:2,his:2,tan:1},3,2,'Divrei Torah taught in the Warsaw Ghetto. A wrenching record of faith under unbearable suffering. Heavy reading, so choose your time.','The first pieces from Rosh Hashanah 1939, with a historical introduction.'],
+['ct','חובת התלמידים','Chovas HaTalmidim','Rav Kalonymus Kalman Shapira of Piaseczno, 1932',{chs:2,mus:3,mod:3,fire:3,talk:2},2,1,'A loving call to young people to see their own greatness and take charge of their growth. Adults learn it too.','The opening conversation with the student.'],
+['mi','מי השילוח','Mei HaShiloach','Rav Mordechai Yosef Leiner of Izhbitz, 1860',{chs:3,tan:2,mys:2,short:2,arg:2,ach:1},4,2,'Bold and sometimes startling chassidus on free will and finding your own path. Best learned with guidance.','A short piece on this week’s parsha.'],
+['ra','רש״י על התורה','Rashi on the Torah','Rav Shlomo Yitzchaki, 11th century',{tan:3,ris:2,chz:1,short:3,fam:2},2,2,'The commentary every other one assumes you know. Brief, precise, and full of Chazal.','This week’s parsha, one aliyah a day. That completes the Torah in a year.'],
+['oc','אור החיים','Ohr HaChaim','Rav Chaim ibn Attar, 1742',{tan:3,ach:3,mys:2,arg:2},3,3,'Close, inventive reading of each pasuk by a Moroccan master whose work is especially loved by chassidim.','A single pasuk you know well from this week’s parsha.'],
+['ky','כלי יקר','Kli Yakar','Rav Shlomo Ephraim Luntschitz, 1602',{tan:3,mus:2,ach:2,fam:3,short:1},2,3,'Creative, pointed readings of the parsha by a gifted darshan. A reliable source for a dvar Torah.','The first pieces on this week’s parsha.'],
+['sf','ספורנו','Sforno on the Torah','Rav Ovadiah Sforno, 16th century',{tan:3,rat:2,short:3,has:1,ris:1},3,2,'Concise commentary by an Italian physician and scholar, attentive to meaning, motive, and purpose.','Bereishis perek 1, or this week’s parsha.'],
+['rh','חומש הירש','Hirsch Chumash','Rav Samson Raphael Hirsch, 1867–1878',{tan:3,mod:2,has:3,arg:1},1,3,'A sweeping commentary that finds ideas in word roots and symbols and speaks to modern questions.','This week’s parsha. Pick one long comment instead of trying to cover everything.'],
+['mm','מלבי״ם','Malbim on Nach','Rav Meir Leibush Wisser, 19th century',{tan:3,arg:3,ach:3,steps:1},3,3,'It starts with a list of questions and answers them all, on the principle that no word in Nach is a mere repetition.','Yeshayahu for depth, or Esther for something finishable.'],
+['mc','משך חכמה','Meshech Chochmah','Rav Meir Simcha of Dvinsk, 1927',{tan:3,gem:3,arg:3,has:1,mod:1},4,3,'Brilliant pieces on the Torah that link pesukim to halachic sugyos and big ideas.','A piece on this week’s parsha with a chavrusa.'],
+['th','תהילים','Tehillim with Metzudos','Dovid HaMelech, with an 18th-century commentary',{tan:2,tef:3,fire:2,short:3,fam:1},1,2,'Understand the words people have been davening for three thousand years, with a commentary that explains them simply.','A perek you already say, such as 23, 121, or 145 (Ashrei).'],
+['mg','משלי','Mishlei with the Vilna Gaon','Shlomo HaMelech, with an 18th-century commentary',{tan:3,mus:3,short:2,ach:2,mys:1},3,2,'Timeless advice for living, read by the Vilna Gaon with extraordinary precision.','Perek 1, a few pesukim at a time.'],
+['ml','ספר מלכים','Sefer Melachim with Metzudos','Nach, with an 18th-century commentary',{tan:3,his:3,story:3},1,2,'Shlomo’s Beis HaMikdash, a divided kingdom, Eliyahu, and the road to exile.','Perek 1 of Melachim I, or perek 17 where Eliyahu appears.'],
+['tt','תורה תמימה','Torah Temimah','Rav Baruch HaLevi Epstein, 1902',{tan:3,gem:2,chz:2,mod:1,short:1},3,3,'Places the key teachings of Chazal right beside the pesukim they come from, with notes on how they work.','This week’s parsha, following the notes that interest you.'],
+['mr','מדרש רבה','Midrash Rabbah','Chazal',{chz:3,story:2,tan:2,has:1,mys:1},3,3,'The great collection of midrash on the Torah and the Megillos, where Chazal retell and reimagine the pesukim.','Bereishis Rabbah, parshah 1, or the Midrash on Megillas Rus.'],
+['ta2','מדרש תנחומא','Midrash Tanchuma','Chazal',{chz:3,tan:2,story:2,fam:3},2,3,'Midrash on every parsha that often opens with a halachic question and ends with comfort.','The first section on this week’s parsha.'],
+['ey','עין יעקב','Ein Yaakov','Collected by Rav Yaakov ibn Chaviv, 16th century',{chz:3,story:3,gem:2,has:1},2,3,'The stories and teachings of the Gemara, gathered without the legal discussion.','Maseches Berachos, which is rich in aggadah.'],
+['ml2','מעם לועז','Me’am Lo’ez','Rav Yaakov Culi, begun 1730',{tan:3,story:3,fam:3,hal:1,ach:1},1,3,'A flowing retelling of the Torah with midrash, halacha, and advice, written in Ladino so everyone could learn.','This week’s parsha, read aloud with family.'],
+['ca','חיי אדם','Chayei Adam','Rav Avraham Danzig, 1810',{hal:3,steps:3,ach:3},2,2,'The laws of daily life and Shabbos, organized by principle so the details make sense.','Klal 1, or the opening klalim of Hilchos Shabbos.'],
+['au','ערוך השולחן','Aruch HaShulchan','Rav Yechiel Michel Epstein, late 19th century',{hal:3,arg:3,ach:2,gem:1},3,3,'It traces each halacha from the Gemara to practice, in a flowing style that often explains how people really behave.','A topic you’ll use this month, such as berachos.'],
+['sr','שולחן ערוך הרב','Shulchan Aruch HaRav','Rav Shneur Zalman of Liadi, 18th century',{hal:3,chs:1,arg:2,ach:2,steps:2},3,3,'Halacha along with its reasons, in unusually clear Hebrew. Central for Chabad and respected widely.','Hilchos Talmud Torah, or the opening simanim.'],
+['bi','בן איש חי','Ben Ish Chai','Rav Yosef Chaim of Baghdad, 1898',{hal:3,mys:2,tan:1,fam:3,ach:1},2,3,'Practical halacha arranged by weekly parsha, with an opening drash and a kabbalistic flavor. A Sephardic classic.','This week’s parsha in the first-year cycle.'],
+['yy','ילקוט יוסף','Yalkut Yosef','Rav Yitzchak Yosef, 20th to 21st century',{hal:3,mod:3,rules:3},2,3,'Up-to-date practical halacha following the rulings of Rav Ovadia Yosef.','The volume on whatever is relevant now, such as berachos or Shabbos.'],
+['mt','משנה תורה','Mishneh Torah','Rambam, 12th century',{hal:3,ris:3,rat:2,steps:3,has:1},2,3,'All of Torah law, organized from the ground up in beautiful, clear Hebrew. No other work covers so much so neatly.','Hilchos De’os or Hilchos Teshuvah. A chapter a day takes just under three years.'],
+['sk','שמירת שבת כהלכתה','Shemiras Shabbos KeHilchasah','Rav Yehoshua Neuwirth, 1965',{hal:3,mod:3,rules:2,steps:1,fam:1},2,2,'The modern handbook of Shabbos, from the kitchen to medical situations.','Chapter 1, on cooking.'],
+['ph','פניני הלכה','Peninei Halacha','Rav Eliezer Melamed, 21st century',{hal:3,mod:3,has:2,steps:3,short:1},1,3,'Readable halacha that gives the reason and spirit of each law first, with both Ashkenazi and Sephardi practice.','The volume on Shabbos or on tefillah.'],
+['br','מסכת ברכות','Gemara Berachos','Talmud Bavli, with Rashi',{gem:3,chz:2,tef:2,story:2,hal:1},3,3,'Shema, tefillah, and berachos, with some of the most beloved aggadah in Shas.','Daf 2a, or perek 5 if tefillah is what draws you.'],
+['tn','מסכת תענית','Gemara Taanis','Talmud Bavli, with Rashi',{gem:2,chz:3,story:3,tef:1},3,2,'A shorter masechta about rain, prayer, and unusual people. The third perek is story after story.','Perek 3, which includes Choni the circle-drawer.'],
+['me2','מסכת מגילה','Gemara Megillah','Talmud Bavli, with Rashi',{gem:3,chz:2,tan:2,fam:1,hal:1,story:1},3,2,'Purim, the Megillah, and reading the Torah, with a long aggadic commentary on Esther. Easy to finish before Purim.','Daf 2a, or 10b for the aggadah on Esther.'],
+['bm','אלו מציאות','Eilu Metzios (Bava Metzia)','Talmud Bavli, with Rashi and Tosafos',{gem:3,arg:3,hal:1,steps:1,chz:1},3,1,'The second perek of Bava Metzia, on lost objects. It’s a traditional way into serious Gemara.','Daf 21a. Get the opening debate on despair (yeush) clear before moving on.'],
+['rc','חידושי רבנו חיים','Rav Chaim on the Rambam','Rav Chaim Soloveitchik of Brisk, 1936',{gem:3,arg:3,mod:2,steps:1},4,3,'The work at the center of the Brisker method: precise definitions that make contradictions disappear.','A piece on a sugya you’re already learning.'],
+['sv','שב שמעתתא','Shev Shmaytsa','Rav Aryeh Leib HaKohen Heller, 1804',{gem:3,arg:3,steps:3,ach:2},4,1,'Seven essays on doubt, evidence, and majority. A classic training ground for lomdus.','The first shmaytsa, on cases of doubt.'],
+['mh','מנחת חינוך','Minchas Chinuch','Rav Yosef Babad, 1869',{gem:3,hal:2,arg:3,ach:2,tan:1},4,3,'A restless mind works through the 613 mitzvos, asking question after question and leaving many open.','A mitzvah you know, after reading the Sefer HaChinuch on it.'],
+['ad','אבודרהם','Avudraham','Rav Dovid Avudraham, 14th century',{tef:3,ris:3,hal:1,steps:1},3,2,'A line-by-line guide to the siddur with sources and reasons for its wording and customs.','The commentary on Birchos HaShachar or Shemoneh Esrei.'],
+['wp','עולם התפילות','The World of Prayer','Rav Elie Munk, 20th century',{tef:3,mod:3,steps:1,his:1,has:1},1,2,'Walks through the siddur explaining meaning, structure, and history in accessible language.','Shemoneh Esrei, one berachah a week.'],
+['bh','ספר התודעה','Sefer HaToda’ah','Rav Eliyahu Kitov, 20th century',{fam:3,mod:3,hal:1,his:1,story:1,has:1},1,2,'The Jewish year month by month: laws, customs, and meaning. Known in English as The Book of Our Heritage.','The chapter on the current Hebrew month.'],
+['sg','אגרת רב שרירא גאון','Iggeres Rav Sherira Gaon','Rav Sherira Gaon, 987',{his:3,gem:2,talk:2,short:1},3,1,'How were the Mishnah and Gemara put together? A letter that is still a primary source for the history of Torah Sheb’al Peh.','The opening question from Kairouan and the reply on the Mishnah.'],
+['sq','ספר הקבלה','Sefer HaKabbalah','Rav Avraham ibn Daud, 12th century',{his:3,ris:3,story:1,arg:1},2,1,'The chain of Torah transmission up to medieval Spain. Despite the name, it is a history and not a work of mysticism.','The introduction, then the story of the four captives.'],
+['yo','יוסיפון','Sefer Yosippon','Author unknown, around the 10th century',{his:3,story:3,ris:1},2,2,'A dramatic medieval telling of the Second Temple era, read by generations of Jews. Lively, though not always reliable as history.','The chapters on the Chashmonaim.'],
+['it','אגרת תימן','Iggeres Teiman','Rambam, 1172',{his:2,has:2,talk:3,rat:2,ris:2,short:1},2,1,'The Rambam’s letter to a persecuted community, offering courage and a clear head about false messiahs.','Read it straight through; it’s a single letter.'],
+['sb','שבחי הבעש״ט','Shivchei HaBesht','Collected by Rav Dov Ber of Linitz, 1814',{his:2,story:3,chs:3,fam:1,mys:1},1,1,'The earliest collection of stories about the Baal Shem Tov and his circle.','The first stories, on his hidden years.'],
+['so','שערי אורה','Shaarei Orah','Rav Yosef Gikatilla, 13th century',{mys:3,ris:3,steps:2,tef:1},4,2,'An orderly introduction to the names of Hashem and the sefiros. This is real Kabbalah, meant for learners with a strong background and a teacher.','The introduction and first gate, with a teacher.'],
+// 10th field: finer traits used only to tell similar sefarim apart
+["yeho","ספר יהושע","Sefer Yehoshua with Metzudos","Nach, with an 18th-century commentary",{tan:3,story:2,his:2,fam:1},1,1,"The Jewish people cross into Eretz Yisrael and must learn to live there. The natural next step after finishing Chumash.","Perek 1. The first twelve perakim carry most of the action.",{}],
+["shof","ספר שופטים","Sefer Shoftim with Radak","Nach, with a 12th to 13th-century commentary",{tan:3,story:3,his:1,ris:1},2,1,"Devorah, Gidon, Yiftach, and Shimshon in a rough, leaderless era. Dramatic, dark in places, and full of hard questions.","Perek 4 for Devorah, or perek 13 for the birth of Shimshon.",{}],
+["yesh","ישעיהו","Yeshayahu with Radak","Nach, with a 12th to 13th-century commentary",{tan:3,fire:3,ris:1},3,2,"Some of the most powerful language ever written, moving between sharp rebuke and great comfort.","Perek 40, which opens the haftarah of Shabbos Nachamu.",{com:3,yom:1}],
+["yehz","יחזקאל","Yechezkel with Metzudos","Nach, with an 18th-century commentary",{tan:3,mys:2,his:1,fire:1},3,2,"Prophecies to a nation in exile, with unforgettable visions and a promise of return.","Perek 37, the valley of dry bones. Leave the opening vision for later.",{com:2}],
+["trei","תרי עשר","Trei Asar with Metzudos","Nach, with an 18th-century commentary",{tan:3,short:3,fire:1},2,1,"Twelve short sefarim of prophecy in one, many of them only a few perakim long.","Yonah, which is four perakim and reads like a story.",{tes:2,yom:1}],
+["iyov","איוב","Iyov with Metzudos","Nach, with an 18th-century commentary",{tan:2,has:3,talk:3},3,1,"A good man loses everything and refuses easy answers. Tanach’s longest look at why the innocent suffer.","The first two perakim, then Hashem’s reply in perek 38. The middle speeches take patience.",{com:3}],
+["kohe","קהלת","Koheles with Ibn Ezra","Shlomo HaMelech, with a 12th-century commentary",{tan:2,has:2,rat:2,short:2,ris:1},3,1,"What lasts? Shlomo HaMelech tests wisdom, pleasure, and work and reports honestly on each.","Perek 1, then perek 3 on the seasons of life.",{pur:3,yom:1}],
+["shir","שיר השירים","Shir HaShirim with Rashi","Shlomo HaMelech, with an 11th-century commentary",{tan:2,chs:1,fire:3,ris:1},2,1,"The song of love between Hashem and the Jewish people, with Rashi tracing that story through history.","Rashi’s introduction, which explains how he reads it.",{yom:2,enc:1}],
+["ruth","מגילת רות","Megillas Rus","Tanach, with classic commentaries",{tan:2,story:3,fam:3,short:2},1,1,"Loss, loyalty, and quiet kindness that lead to Dovid HaMelech. Four perakim, and good to learn before Shavuos.","Perek 1. One perek a week finishes it in a month.",{kin:3,yom:3}],
+["eich","מגילת איכה","Megillas Eichah","Tanach, with classic commentaries",{tan:2,tef:1,fire:3,short:1},2,1,"Yirmiyahu mourns Yerushalayim in tightly built poems of grief, with a thin line of hope in the middle.","Perek 1, then the hopeful center of perek 3.",{com:3,yom:1}],
+["esth","מנות הלוי","Manos HaLevi on Esther","Rav Shlomo Alkabetz, 16th century",{tan:3,chz:1,ach:1,arg:1},3,1,"A rich commentary on the Megillah by the author of Lecha Dodi, gathering midrash and earlier commentators.","Perek 1 of Esther, about a month before Purim.",{yom:3,sef:2}],
+["ezra","עזרא ונחמיה","Ezra and Nechemiah","Nach, with classic commentaries",{tan:2,his:3,story:1},2,1,"The return from Bavel: rebuilding Yerushalayim with few people, little money, and much opposition.","Ezra perek 1, or Nechemiah perek 1 for a gripping first-person account.",{}],
+["ibnz","אבן עזרא","Ibn Ezra on the Torah","Rav Avraham ibn Ezra, 12th century",{tan:3,ris:3,rat:2,arg:2,short:2},4,3,"Terse, brilliant, and independent. He cares about grammar and plain meaning, and he often leaves you a riddle.","This week’s parsha, alongside a supercommentary or clear notes.",{par:2,sef:2}],
+["rbch","רבנו בחיי","Rabbeinu Bachya on the Torah","Rav Bachya ben Asher, 13th to 14th century",{tan:3,ris:3,mys:2,mus:1,steps:2},3,3,"He explains the Torah on four levels: plain meaning, midrash, reason, and Kabbalah. Each parsha opens with a pasuk from Mishlei.","The introduction to this week’s parsha.",{par:3,sef:2}],
+["abar","אברבנאל","Abarbanel on the Torah","Don Yitzchak Abarbanel, 15th century",{tan:3,arg:3,ris:2,his:1,steps:1},3,3,"He lists every difficulty in a section, then answers them in long, flowing essays shaped by a life in royal courts.","Read only his questions on this week’s parsha first, and try to answer them yourself.",{par:2,sef:3}],
+["netz","העמק דבר","Ha’amek Davar","Rav Naftali Tzvi Yehudah Berlin (the Netziv), 19th century",{tan:3,ach:3,arg:2,gem:1},3,3,"The Rosh Yeshivah of Volozhin reads pesukim with great care for wording and a sharp eye for human nature.","His introduction to Bereishis, on what made the Avos upright.",{par:3,lit:3}],
+["onke","תרגום אונקלוס","Targum Onkelos","Onkelos, era of the Tannaim",{tan:3,chz:2,short:2,rat:1},4,2,"The classic Aramaic translation, where small changes in wording carry real interpretation. Part of the weekly shnayim mikra.","One aliyah of this week’s parsha, watching for places that aren’t literal.",{par:3,tem:2}],
+["btur","בעל הטורים","Ba’al HaTurim on the Torah","Rav Yaakov ben Asher, 14th century",{tan:3,ris:2,short:3,fam:2},2,2,"Quick, clever notes on gematria, unusual spellings, and links between far-apart pesukim.","This week’s parsha. Bring your favorite one to the Shabbos table.",{par:3}],
+["alsh","אלשיך","Alshich on the Torah","Rav Moshe Alshich, 16th century",{tan:3,mus:3,ach:1,arg:1},3,3,"Drashos from Tzfas that raise a string of questions on a passage and resolve them with one idea, usually aimed at how we live.","This week’s parsha.",{par:2,sef:3}],
+["bhal","בית הלוי","Beis HaLevi on the Torah","Rav Yosef Dov Soloveitchik of Brisk, 19th century",{tan:3,has:2,ach:2,arg:2},3,2,"Carefully reasoned pieces on Bereishis and Shemos, with well-known essays on faith and bitachon.","The piece on Yosef and bitachon at the start of Parshas Mikeitz.",{par:2,lit:3,wor:2,yom:1}],
+["ozny","אזנים לתורה","Oznayim LaTorah","Rav Zalman Sorotzkin, 20th century",{tan:3,mod:3,short:3,fam:1},2,3,"Short comments on nearly every pasuk, down to earth and aware of modern life. A ready source for divrei Torah.","This week’s parsha.",{par:3,lit:2}],
+["leib","עיונים בפרשה","Studies in the Weekly Parsha","Nechama Leibowitz, 20th century",{tan:3,mod:3,arg:3,steps:2},1,3,"A master teacher sets the commentaries side by side and asks what bothered each of them. Available in English.","One study on this week’s parsha. Answer her questions before reading on.",{par:3,eng:2}],
+["sack","Covenant & Conversation","Covenant & Conversation","Rabbi Jonathan Sacks, 21st century",{tan:2,has:2,mod:3,short:2},1,3,"Weekly essays that connect the parsha to leadership, ethics, and public life, in elegant English.","The essays on this week’s parsha.",{par:3,eng:3,kin:1}],
+["mech","מכילתא","Mechilta","Chazal",{chz:3,tan:2,hal:2,arg:1},3,2,"The halachic midrash on Shemos, showing how Chazal draw law and aggadah directly from pesukim.","The section on Az Yashir in Beshalach.",{par:1}],
+["pdre","פרקי דרבי אליעזר","Pirkei D’Rabbi Eliezer","Midrash attributed to Rabbi Eliezer ben Hyrcanus",{chz:3,story:3,mys:2,tan:1},3,2,"A sweeping, imaginative midrash from Creation onward, with much about the calendar and the hidden side of familiar stories.","The first two perakim, on how Rabbi Eliezer began learning late in life.",{}],
+["midg","מדרש הגדול","Midrash HaGadol","Rav David HaAdani of Yemen, around the 14th century",{chz:3,tan:3,ris:1,story:1},3,3,"A great Yemenite collection of midrash on the Torah, preserving many passages lost elsewhere.","This week’s parsha, choosing one section.",{tem:3,par:2}],
+["avdn","אבות דרבי נתן","Avos D’Rabbi Nosson","Chazal",{chz:3,mus:3,story:3},2,1,"A companion to Pirkei Avos that fills in the stories and people behind its sayings.","Perek 1, or perek 6 for Rabbi Akiva’s beginnings.",{kin:1}],
+["tann","תנא דבי אליהו","Tanna D’Vei Eliyahu","Midrash of Chazal",{chz:3,mus:3,fire:1,story:1},2,2,"A warm and unusual midrash in which the narrator travels, meets people, and speaks up for the Jewish people.","Perek 1.",{enc:3,kin:1}],
+["rchm","רוח חיים","Ruach Chaim on Pirkei Avos","Rav Chaim of Volozhin, 19th century",{mus:3,ach:3,arg:1,short:1},2,1,"Pirkei Avos through the eyes of the founder of the Volozhin yeshivah, with a focus on learning and humility.","His comments on the first mishnah.",{lit:3}],
+["ohry","אור ישראל","Ohr Yisrael","Rav Yisrael Salanter, 19th century, with writings of his students",{mus:3,talk:3,ach:2,arg:1},3,1,"The letters that launched the mussar movement, on why we act against what we know and what to do about it.","Iggeres HaMussar, a short and piercing letter.",{lit:3,tes:2}],
+["chmu","חכמה ומוסר","Chochmah U’Mussar","Rav Simcha Zissel Ziv, the Alter of Kelm, 19th century",{mus:3,short:2,ach:2,arg:2},3,2,"Calm, exact mussar on order, attention, and sharing another person’s burden.","The opening pieces on bearing the load with your friend.",{lit:3,kin:2}],
+["ohtz","אור הצפון","Ohr HaTzafun","Rav Nosson Tzvi Finkel, the Alter of Slabodka, early 20th century",{mus:3,has:2,chz:1,mod:1},3,2,"Mussar built on the greatness of the human being rather than on human weakness.","An essay on Adam HaRishon or on kindness.",{lit:3,enc:3,kin:1}],
+["leve","לב אליהו","Lev Eliyahu","Rav Eliyahu Lopian, 20th century",{mus:3,mod:2,tan:1,story:2},2,2,"Talks on the parsha by a beloved mashgiach, with memorable stories and gentle but serious demands.","The piece on this week’s parsha.",{lit:2,par:2,psh:1}],
+["shml","שמירת הלשון","Shemiras HaLashon","Rav Yisrael Meir Kagan (the Chofetz Chaim), 1876",{mus:3,chz:1,short:3,ach:1},1,1,"The companion to Sefer Chofetz Chaim: less law, more reasons and motivation to guard what we say.","Sha’ar HaZechirah, perek 1.",{spe:3}],
+["kavh","קב הישר","Kav HaYashar","Rav Tzvi Hirsch Kaidanover, 1705",{mus:3,story:3,mys:2,fire:1},2,2,"Short chapters of stories, mysticism, and stern advice that were a favorite in Jewish homes for generations.","Perek 1, on guarding the eyes and mind.",{psh:3}],
+["shvm","שבט מוסר","Shevet Mussar","Rav Eliyahu HaKohen of Izmir, 1712",{mus:3,fire:3,ach:1},2,2,"Passionate mussar in 52 chapters, enough for one a week, from one of the great Sephardic preachers.","Perek 1.",{sef:3,psh:3,tes:1}],
+["menh","מנורת המאור","Menoras HaMaor","Rav Yitzchak Aboab, 14th century",{mus:2,chz:3,steps:3,ris:1},2,2,"The aggados of Chazal arranged by theme as seven lamps of a menorah. For centuries it was learned aloud by whole communities.","The introduction, then the section on a middah you care about.",{sef:2,fam:1}],
+["rosc","אורחות חיים להרא״ש","Orchos Chaim of the Rosh","Rabbeinu Asher, 13th to 14th century",{mus:3,rules:3,short:3,ris:3},2,1,"A list of brief instructions for a decent, G-d-fearing life, traditionally divided over the days of the week.","The section for today’s day of the week.",{spe:1}],
+["pach","פחד יצחק","Pachad Yitzchak","Rav Yitzchak Hutner, 20th century",{has:3,mod:3,arg:3,fire:1},4,3,"Dazzling, demanding essays on the Yamim Tovim that blend Gemara, mussar, and deep thought.","The volume on the next Yom Tov, first essay.",{yom:3,lit:3,tch:1}],
+["daas","דעת תורה","Da’as Torah","Rav Yerucham Levovitz of Mir, 20th century",{mus:3,tan:2,mod:2,has:1},3,3,"Parsha talks by the famed Mirrer mashgiach that find an entire worldview in one phrase.","This week’s parsha.",{lit:3,par:2}],
+["lovn","Love Your Neighbor","Love Your Neighbor","Rabbi Zelig Pliskin, 1977",{mus:3,mod:3,short:3,story:1,hal:1},1,2,"The mitzvos between people, arranged by parsha, with stories that show what they look like in practice. In English.","This week’s parsha.",{kin:3,eng:3,par:2}],
+["gate","Gateway to Happiness","Gateway to Happiness","Rabbi Zelig Pliskin, 1983",{mus:3,mod:3,rules:2,short:2},1,1,"Practical Torah guidance on worry, anger, and gratitude, collected from many classic sources. In English.","The opening chapter on happiness, then whatever chapter names your struggle.",{wor:3,enc:3,eng:3,spe:1}],
+["twer","Let Us Make Man","Let Us Make Man","Rabbi Abraham J. Twerski, M.D., 1987",{mus:3,mod:3,rat:1,has:1},1,1,"A psychiatrist and rav on self-esteem: how knowing your real worth makes growth possible. In English.","Chapter 1.",{enc:3,eng:3,tes:1}],
+["bilv","בלבבי משכן אבנה","Bilvavi Mishkan Evneh","Rav Itamar Schwartz, 21st century",{mus:2,chs:2,steps:3,mod:3},2,2,"A slow, gradual path to feeling Hashem’s presence, one simple idea repeated until it sinks in.","Volume 1, a few paragraphs a day without rushing.",{pur:3,wor:1}],
+["sifs","שפתי חיים","Sifsei Chaim","Rav Chaim Friedlander, 20th century",{has:2,mus:2,mod:3,steps:3},2,3,"Clear, organized talks on emunah, middos, and the Yamim Tovim by a student of Rav Dessler.","The volume on the next Yom Tov or on emunah.",{yom:2,lit:2,wor:2}],
+["ohrh","אור ה׳","Ohr Hashem","Rav Chasdai Crescas, 1410",{has:3,arg:3,ris:3},4,2,"A daring answer to the Rambam and Aristotle that puts love of Hashem, not intellect, at the center.","The introduction, with a guide or teacher.",{sef:2,tch:2}],
+["ishh","איש ההלכה","Halakhic Man","Rav Joseph B. Soloveitchik, 1944",{has:3,mod:3,gem:2,arg:2},3,1,"A portrait of the person who meets the world through halacha. Part philosophy, part memoir of the Brisker tradition.","Part 1, taking the footnotes only as needed.",{lit:2}],
+["kold","קול דודי דופק","Kol Dodi Dofek","Rav Joseph B. Soloveitchik, 1956",{has:3,mod:3,his:2,fire:1},2,1,"After the Holocaust and the founding of the State of Israel, a rav asks how to answer suffering with action.","The opening section on suffering and destiny.",{com:3}],
+["hand","Handbook of Jewish Thought","The Handbook of Jewish Thought","Rabbi Aryeh Kaplan, 1979",{has:3,mod:3,steps:3,rules:2},1,2,"Jewish belief in numbered, sourced paragraphs. An organized reference in plain English.","Chapter 1, on foundations.",{eng:3,pur:2}],
+["jmed","Jewish Meditation","Jewish Meditation","Rabbi Aryeh Kaplan, 1985",{tef:3,mys:2,mod:3,steps:2},1,1,"A practical guide to focus and quiet in Jewish practice, including Shema and Shemoneh Esrei. In English.","The first chapters, then try one exercise for a week.",{eng:3,wor:1}],
+["heal","To Heal a Fractured World","To Heal a Fractured World","Rabbi Jonathan Sacks, 2005",{has:3,mod:3,story:1},1,1,"What do we owe other people? A thoughtful case for responsibility, drawn from Tanach, Chazal, and modern lives. In English.","Chapter 1.",{kin:3,eng:3}],
+["perm","Permission to Believe","Permission to Believe","Rabbi Lawrence Kelemen, 1990",{has:3,rat:3,mod:3,arg:2},1,1,"Four rational approaches to the existence of G-d, written for skeptics. Short and in English.","Read it in order; the arguments build.",{eng:3,pur:1}],
+["mdrk","מידות הראי״ה","Middos HaRa’ayah","Rav Avraham Yitzchak HaKohen Kook, 20th century",{mus:3,mod:2,mys:1,short:3,fire:2},3,1,"Brief, poetic paragraphs on love, faith, courage, and other traits, arranged alphabetically.","The entry on ahavah.",{enc:1,kin:2}],
+["ordk","אורות הקודש","Oros HaKodesh","Rav Avraham Yitzchak HaKohen Kook, 20th century",{mys:3,has:2,mod:3,fire:3},4,3,"Rav Kook’s spiritual thought at full height, edited by his student the Nazir.","Selections chosen by a teacher, not page one.",{tch:2}],
+["zohr","זוהר","Zohar","Attributed to Rabbi Shimon bar Yochai",{mys:3,chz:1,tan:1,fire:1},4,3,"The central text of Kabbalah, a mystical commentary on the Torah in Aramaic. For learners with a strong background and a teacher.","A guided selection on the parsha.",{tch:3,sef:2,par:2}],
+["shkd","שערי קדושה","Shaarei Kedushah","Rav Chaim Vital, 16th century",{mys:3,mus:3,steps:3},3,1,"The Arizal’s main student on refining character as the way toward ruach hakodesh.","Part 1, on repairing middos.",{sef:2,psh:2}],
+["kalc","קל״ח פתחי חכמה","Kalach Pischei Chochmah","Rav Moshe Chaim Luzzatto (Ramchal), 18th century",{mys:3,steps:3,has:1,ach:1},4,2,"138 openings that explain the ideas behind the Arizal’s Kabbalah. Advanced, and meant for study with a teacher.","The first openings, on Hashem’s oneness, after Da’as Tevunos.",{tch:3,pur:1}],
+["shla","של״ה","Shnei Luchos HaBris (Shelah)","Rav Yeshayah Horowitz, 17th century",{mys:3,mus:2,hal:2,tan:1},4,3,"A vast work joining halacha, mussar, and Kabbalah. The author’s prayer for children is still widely said.","The sections on the parsha or the coming Yom Tov.",{yom:2,par:1,hom:1}],
+["magd","מגיד דבריו ליעקב","Maggid Devarav L’Yaakov","The teachings of the Maggid of Mezritch, 1781",{chs:3,mys:3,short:3},4,2,"Dense, short teachings from the leader who turned the Baal Shem Tov’s path into a movement.","One piece at a time, with a teacher.",{tch:2}],
+["meor","מאור עינים","Me’or Einayim","Rav Menachem Nachum of Chernobyl, 1798",{chs:3,mys:2,tan:2,fire:2},3,3,"Hashem’s presence is everywhere, waiting to be noticed. Early chassidus on the parsha with a gentle tone.","The first pieces on Bereishis, or this week’s parsha.",{par:2,enc:1}],
+["degl","דגל מחנה אפרים","Degel Machaneh Ephraim","Rav Moshe Chaim Ephraim of Sudilkov, 18th century",{chs:3,tan:3,short:2,mys:1,his:1},3,3,"Parsha teachings by a grandson of the Baal Shem Tov, who often quotes what he heard from his grandfather.","This week’s parsha.",{par:3}],
+["bnei","בני יששכר","Bnei Yissaschar","Rav Tzvi Elimelech of Dinov, 19th century",{chs:3,mys:3,steps:1,fam:1},3,3,"Chassidic essays on each month and Yom Tov. Especially loved for Chanukah and Purim.","The essays on the current Hebrew month.",{yom:3,sha:2}],
+["trho","תורה אור","Torah Ohr","Rav Shneur Zalman of Liadi, 1837",{chs:3,mys:3,tan:2,arg:2},4,3,"Longer discourses on Bereishis and Shemos by the author of the Tanya, for people ready to go further in Chabad chassidus.","The first discourse on this week’s parsha, after some Tanya.",{par:2,tch:2}],
+["shms","שם משמואל","Shem MiShmuel","Rav Shmuel Bornsztain of Sochatchov, early 20th century",{chs:3,tan:2,mod:2,arg:3},3,3,"Chassidus with the clarity of a Gemara shiur. Each piece asks a real question and answers it.","This week’s parsha, any year.",{par:3,yom:1}],
+["tzid","צדקת הצדיק","Tzidkas HaTzaddik","Rav Tzadok HaKohen of Lublin, 19th century",{chs:3,arg:3,short:3,chz:1},4,2,"Numbered paragraphs, each one an original thought about struggle, desire, and faith.","The first ten paragraphs.",{tes:2}],
+["lkte","ליקוטי עצות","Likutei Eitzos","Rav Nosson of Breslov, 19th century",{chs:3,rules:3,short:3,mus:1},2,1,"Rebbe Nachman’s teachings boiled down to practical advice and arranged by topic.","The entry on simchah or on tefillah.",{enc:3,wor:1,com:1}],
+["hish","השתפכות הנפש","Hishtapchus HaNefesh","Collected Breslov teachings, 19th to 20th century",{tef:3,chs:3,fire:2,short:2},2,1,"Everything Breslov has to say about talking to Hashem in your own words.","The introduction, then try five minutes of it.",{com:2,enc:2}],
+["hayo","היום יום","Hayom Yom","Compiled by the Lubavitcher Rebbe, 1943",{chs:3,short:3,mod:3,his:1},1,1,"A line or a paragraph of Chabad teaching or custom for each day of the year.","Today’s date.",{enc:1}],
+["lksi","ליקוטי שיחות","Likkutei Sichos","The Lubavitcher Rebbe, 20th century",{chs:3,tan:2,mod:3,arg:3},3,3,"Edited talks that begin with a difficulty in Rashi, halacha, or Gemara and end with guidance for daily life.","A sichah on this week’s parsha.",{par:3,yom:1}],
+["sids","סידורו של שבת","Sidduro Shel Shabbos","Rav Chaim of Czernowitz, early 19th century",{chs:3,mys:2,fire:2,tef:1},3,2,"A chassidic classic devoted entirely to the holiness and joy of Shabbos.","The first section, learned on Friday if you can.",{sha:3}],
+["bnmt","בני מחשבה טובה","Bnei Machshavah Tovah","Rav Kalonymus Kalman Shapira of Piaseczno, 20th century",{chs:3,fire:3,mod:2,steps:2,mus:1},2,1,"A slim guide for a small group that wants to grow in awareness of Hashem together.","Read it once through with a friend or two.",{pur:2,psh:1}],
+["spch","סיפורי חסידים","Sippurei Chassidim","Rav Shlomo Yosef Zevin, 20th century",{story:3,chs:2,fam:3,mod:2},2,2,"Chassidic stories arranged by parsha and Yom Tov, told with restraint and care.","The stories for this week’s parsha.",{par:3,yom:2,kin:1}],
+["tura","טור","Tur","Rav Yaakov ben Asher, 14th century",{hal:3,ris:3,gem:2,steps:2},3,3,"The work that gave halacha its four-part structure, laying out the views of the Rishonim before the Shulchan Aruch.","The opening siman of Orach Chaim, with the Beis Yosef.",{}],
+["shau","שולחן ערוך","Shulchan Aruch with Rema","Rav Yosef Karo, 1565, with Rav Moshe Isserles",{hal:3,rules:3,ris:1,ach:1,steps:1},3,3,"The code itself. Learning it directly shows how brief the original rulings are and where Sephardic and Ashkenazic practice part.","Orach Chaim, siman 1.",{sef:2}],
+["yech","יחוה דעת","Yechaveh Da’as","Rav Ovadia Yosef, 20th century",{hal:3,mod:3,arg:2,talk:1,short:1},3,2,"Answers to everyday questions, originally given on the radio: short, sourced, and decisive.","Any question in the index you’ve wondered about.",{sef:3}],
+["igms","אגרות משה","Igros Moshe","Rav Moshe Feinstein, 20th century",{hal:3,mod:3,arg:3,talk:2,gem:1},4,3,"The leading American posek of his time reasons his way through questions no one had asked before.","A teshuvah on a topic you already know from Mishnah Berurah.",{lit:3}],
+["hlsh","הליכות שלמה","Halichos Shlomo on Tefillah","Rulings of Rav Shlomo Zalman Auerbach, 20th century",{hal:3,tef:3,mod:2,rules:1},3,2,"The rulings and practices of a deeply sensitive posek on davening and berachos.","The section on Shemoneh Esrei.",{lit:1}],
+["kasf","The Laws of Kashrus","The Laws of Kashrus","Rabbi Binyomin Forst, 1994",{hal:3,mod:3,steps:3,rules:1},1,2,"A thorough English guide to the kitchen, giving the principles as well as the rulings.","The chapters on meat and milk.",{eng:3,hom:3}],
+["shkt","The Shabbos Kitchen","The Shabbos Kitchen","Rabbi Simcha Bunim Cohen, 1991",{hal:3,mod:3,rules:3,fam:1},1,1,"Clear English halacha for the place where most Shabbos questions come up.","The chapters on cooking and warming food.",{eng:3,sha:3,hom:2}],
+["pisc","פתחי חושן","Pischei Choshen","Rav Yaakov Yeshayah Blau, 20th century",{hal:3,mod:2,steps:2,gem:1,arg:1},3,3,"Monetary halacha in organized form: loans, damages, partnerships, employment, and theft.","The volume closest to your work.",{hom:3}],
+["ksyy","קיצור שו״ע ילקוט יוסף","Kitzur Shulchan Aruch Yalkut Yosef","Rav Yitzchak Yosef",{hal:3,rules:3,mod:3,short:3},1,2,"Concise daily halacha for Sephardim in clear modern Hebrew.","The opening simanim on the morning routine.",{sef:3,hom:1}],
+["shti","שתילי זיתים","Shtilei Zeisim","Rav David Mishraki of Yemen, 18th century",{hal:3,ach:2,short:2},3,3,"A concise commentary on Orach Chaim that became a standard for many Yemenite communities.","Siman 1, beside the Shulchan Aruch.",{tem:3}],
+["halt","הליכות תימן","Halichos Teiman","Rav Yosef Kapach, 20th century",{his:3,story:2,fam:2,hal:1,mod:1},2,1,"A loving record of Jewish life in San’a: Shabbos, weddings, learning, and home.","The chapter on Shabbos.",{tem:3,sha:1,hom:1}],
+["moad","המועדים בהלכה","HaMoadim BeHalachah","Rav Shlomo Yosef Zevin, 20th century",{hal:3,mod:3,arg:2,gem:2},3,2,"Follows each Yom Tov’s halachos from the Gemara to the latest Acharonim in beautiful prose. Also available in English.","The chapter on the next Yom Tov.",{yom:3}],
+["grun","The Sabbath","The Sabbath","Dayan Isidor Grunfeld, 1954",{has:2,hal:2,mod:3,short:1},1,1,"A small English classic explaining what melachah means and why Shabbos works the way it does.","Read it in order; it’s short.",{sha:3,eng:3,ger:3}],
+["gsha","מסכת שבת","Gemara Shabbos","Talmud Bavli, with Rashi",{gem:3,hal:2,chz:2,story:1},3,3,"The 39 melachos and much more, including Chanukah and Matan Torah. Long but very practical.","Perek 7, Klal Gadol, which lists the melachos.",{sha:3}],
+["gpes","מסכת פסחים","Gemara Pesachim","Talmud Bavli, with Rashi",{gem:3,chz:2,hal:2,fam:1},3,3,"Chametz, the korban Pesach, and the Seder itself.","Perek 10, Arvei Pesachim, in the weeks before the Seder.",{yom:3}],
+["gsuk","מסכת סוכה","Gemara Sukkah","Talmud Bavli, with Rashi",{gem:3,chz:2,arg:1,hal:1},3,2,"A manageable masechta you can picture: walls, schach, lulav, and the joy of Simchas Beis HaShoevah.","Daf 2a, on a sukkah that is too tall.",{yom:3,enc:1}],
+["gyom","מסכת יומא","Gemara Yoma","Talmud Bavli, with Rashi",{gem:3,chz:3,tef:1,story:1},3,2,"The Kohen Gadol’s Yom Kippur, step by step, ending with some of Chazal’s main teachings on teshuvah.","Perek 8, on Yom Kippur today and teshuvah.",{yom:3,tes:3}],
+["gros","מסכת ראש השנה","Gemara Rosh Hashanah","Talmud Bavli, with Rashi",{gem:3,chz:2,his:1,short:1},3,1,"Four new years, setting the calendar, and shofar. A shorter masechta with a lot of variety.","Daf 16a, on judgment and shofar.",{yom:3,tes:1}],
+["gmoe","מסכת מועד קטן","Gemara Moed Katan","Talmud Bavli, with Rashi",{gem:2,chz:3,hal:2},3,1,"Chol HaMoed and mourning, side by side. Often learned in memory of someone.","Perek 3 for the laws and stories of mourning.",{com:3,yom:1}],
+["gsan","מסכת סנהדרין","Gemara Sanhedrin","Talmud Bavli, with Rashi",{gem:3,chz:2,has:2,arg:2},3,3,"Courts and evidence, followed by Perek Chelek on Olam Haba and Mashiach.","Perek Chelek if you like aggadah, or daf 2a for the courts.",{pur:1}],
+["gkid","מסכת קידושין","Gemara Kiddushin","Talmud Bavli, with Rashi and Tosafos",{gem:3,arg:3,chz:1,hal:1},4,3,"A yeshivah staple on how marriage takes effect, with a well-loved section on honoring parents.","Daf 2a, or 29a on the obligations of parents and children.",{hom:2}],
+["gbkm","מסכת בבא קמא","Gemara Bava Kamma","Talmud Bavli, with Rashi and Tosafos",{gem:3,arg:3,steps:1,rat:1},4,3,"Oxen, pits, and fire: the great workshop of Jewish legal reasoning about damages.","Daf 2a, on the main categories of damage.",{hom:1,lit:1}],
+["gbba","מסכת בבא בתרא","Gemara Bava Basra","Talmud Bavli, with Rashi and Rashbam",{gem:3,arg:2,chz:2,story:1},3,3,"Neighbors, property, and inheritance, with wild sailors’ tales in the middle.","Daf 2a, on partners who share a courtyard.",{hom:3}],
+["yeru","תלמוד ירושלמי","Talmud Yerushalmi","Chazal of Eretz Yisrael",{gem:3,chz:3,arg:2,his:1},4,3,"The other Talmud: shorter, stranger, and essential for the mitzvos of the Land.","Maseches Berachos, with a modern commentary.",{tch:2}],
+["esst","The Essential Talmud","The Essential Talmud","Rabbi Adin Steinsaltz, 1976",{gem:3,his:2,mod:3,steps:2},1,1,"What the Talmud is, who made it, and how it thinks. A clear introduction in English before you open a daf.","Part 1, on its history.",{eng:3}],
+["rifa","רי״ף","Rif","Rav Yitzchak Alfasi, 11th century",{gem:3,hal:3,ris:3},3,3,"The Gemara condensed to what matters for halacha. A way to see an entire sugya’s conclusion quickly.","The Rif on a perek you’ve already learned.",{sef:3}],
+["meir","מאירי","Meiri (Beis HaBechirah)","Rav Menachem Meiri, 13th to 14th century",{gem:3,ris:3,steps:3,hal:1},3,3,"Unusually clear summaries of each sugya and its main opinions. A great companion for review.","His introduction to a masechta you’re learning.",{}],
+["rash","חידושי הרשב״א","Chiddushei HaRashba","Rav Shlomo ibn Aderes, 13th century",{gem:3,ris:3,arg:3},4,3,"A pillar of iyun: he weighs Rashi and Tosafos, brings the Ramban, and pushes the sugya further.","His comments on a sugya you know well.",{sef:2}],
+["maha","מהרש״א","Maharsha on Aggados","Rav Shmuel Eidels, 16th to 17th century",{gem:3,chz:3,ach:2,story:3},3,3,"The classic guide to the strange and beautiful stories of the Gemara, printed in the back of standard editions.","An aggadah you’ve always wondered about.",{}],
+["rake","רבי עקיבא איגר","Chiddushei Rabbi Akiva Eiger","Rav Akiva Eiger, 18th to 19th century",{gem:3,arg:3,ach:3,short:1},4,3,"Famous for questions so strong that he sometimes leaves them open. Precise, honest, and humbling.","A comment on a sugya you’re learning in depth.",{psh:1}],
+["nodb","נודע ביהודה","Noda B’Yehudah","Rav Yechezkel Landau of Prague, 1776",{hal:3,gem:3,arg:3,talk:2,his:1},4,3,"Fearless responsa on hard cases from the rav of Prague, with real people behind the questions.","A teshuvah whose question you can follow without help.",{tch:1}],
+["shay","שערי יושר","Shaarei Yosher","Rav Shimon Shkop, 1928",{gem:3,arg:3,mod:2,steps:2,rat:1},4,2,"A systematic look at doubt and legal reasoning. Its introduction on self and giving is famous far beyond the yeshivah.","The introduction, which anyone can learn.",{lit:3,kin:1}],
+["yesd","יסוד ושורש העבודה","Yesod VeShoresh HaAvodah","Rav Alexander Ziskind of Grodno, 1782",{tef:3,mus:2,fire:3,ach:2,steps:1},3,2,"What to think and feel at each point of davening and each mitzvah, from a man known for his joy in serving Hashem.","The first gate, on love of Hashem and love of others.",{psh:1,enc:1}],
+["pfir","Praying with Fire","Praying with Fire","Rabbi Heshy Kleinman, 2005",{tef:3,mod:3,short:3,rules:1},1,1,"Five-minute daily lessons in English on making tefillah stronger.","Day 1.",{eng:3,enc:2}],
+["schw","Rav Schwab on Prayer","Rav Schwab on Prayer","Rav Shimon Schwab, 2001",{tef:3,mod:3,steps:1,tan:1},1,2,"A line-by-line English commentary on the siddur, taken from his talks to a German-Jewish community.","The section on Baruch She’amar.",{eng:3,ger:3}],
+["kirz","The Art of Jewish Prayer","The Art of Jewish Prayer","Rabbi Yitzchok Kirzner, 1991",{tef:3,mod:3,has:1,mus:1},1,1,"An English guide through Shemoneh Esrei that treats each berachah as a way of thinking.","The introduction and first berachah.",{eng:3,pur:1}],
+["wors","Worship of the Heart","Worship of the Heart","Rabbi Joseph B. Soloveitchik, 2003",{tef:3,has:3,mod:3,arg:2},2,1,"Essays on what prayer is and why a person needs it, written with philosophical depth. In English.","The first essay, on prayer and inner experience.",{eng:3,com:1}],
+["olat","עולת ראי״ה","Olas Re’iyah","Rav Avraham Yitzchak HaKohen Kook, 20th century",{tef:3,mys:2,mod:3,fire:3},4,2,"Rav Kook’s commentary on the siddur, which sees the soul as always in prayer.","The introduction on prayer, a paragraph at a time.",{}],
+["hirt","תהילים הירש","Hirsch on Tehillim","Rav Samson Raphael Hirsch, 1882",{tan:3,tef:2,has:2,mod:1},1,2,"Thoughtful commentary that turns each perek into a statement about how to live. Available in English.","Perek 1, or a perek from your davening.",{ger:3,com:1}],
+["shvy","שבט יהודה","Shevet Yehudah","Rav Shlomo ibn Verga, 16th century",{his:3,story:3,talk:2,arg:1},3,1,"Accounts of persecutions and court debates from the generation after the Spanish expulsion. Vivid, and partly literary.","The chapters on the expulsion from Spain.",{sef:3,com:2}],
+["shmh","שם הגדולים","Shem HaGedolim","Rav Chaim Yosef David Azulai (the Chida), 1774",{his:3,short:3,ach:3},3,3,"Short entries on Torah authors and their works from a traveler who saw countless manuscripts.","Look up the author of a sefer you’ve learned.",{sef:3}],
+["yavn","יון מצולה","Yaven Metzulah","Rav Nosson Nota Hannover, 1653",{his:3,story:2,fire:1,ach:1},2,1,"An eyewitness-era account of the massacres of 1648–49, ending with a moving picture of Torah life in Poland. Painful reading.","The final chapter on the yeshivos of Poland, then the beginning.",{com:2}],
+["glik","זכרונות גליקל","The Memoirs of Glückel of Hameln","Glückel of Hameln, 17th to 18th century",{his:3,story:3,fam:3,mus:1},1,1,"A mother of a large family writes about business, marriage, faith, and loss. Available in English.","Book 1, written for her children.",{com:1,hom:3}],
+["benj","מסעות בנימין","The Travels of Binyamin of Tudela","Binyamin of Tudela, 12th century",{his:3,story:2,short:3},2,1,"A traveler records Jewish communities from Spain to Bavel, with names, numbers, and curiosities.","The opening route through Provence and Italy.",{sef:2}],
+["trib","Triumph of Survival","Triumph of Survival","Rabbi Berel Wein, 1990",{his:3,mod:3,story:1,steps:1},1,2,"Modern Jewish history from 1650 onward, told in English from a Torah perspective.","Chapter 1, or the chapter on your family’s part of the world.",{eng:3}],
+["sede","סדר עולם","Seder Olam Rabbah","Attributed to the Tanna Rabbi Yose ben Chalafta",{his:3,chz:3,tan:2,short:2},3,1,"The timeline of Tanach as Chazal understood it, from Creation to the Second Beis HaMikdash.","Perek 1, with a Tanach open beside you.",{}],
+["tztm","A Tzaddik in Our Time","A Tzaddik in Our Time","Simcha Raz, 1976",{story:3,his:3,mod:3,fam:2},1,1,"The life of Rav Aryeh Levin of Yerushalayim, who visited prisoners and the sick. In English translation.","Any chapter; each one stands alone.",{kin:3,eng:3,enc:1}],
+["boss","All for the Boss","All for the Boss","Ruchoma Shain, 1984",{story:3,his:2,mod:3,fam:3,mus:1},1,1,"A daughter’s warm and funny memoir of Rav Yaakov Yosef Herman, who opened his New York home to everyone. In English.","Chapter 1.",{kin:2,eng:3,hom:2}],
+["magg","The Maggid Speaks","The Maggid Speaks","Rabbi Paysach Krohn, 1987",{story:3,mod:3,mus:2,fam:3,short:3},1,1,"True stories with a point, retold in English and easy to share at the table.","Open it anywhere.",{kin:1,eng:3,enc:2}],
+["zeva","זבח פסח","Zevach Pesach on the Haggadah","Don Yitzchak Abarbanel, 15th century",{tan:1,fam:2,arg:3,has:2,ris:1},3,1,"He opens with a hundred questions on the Haggadah and answers them all. Enough for many Sedarim.","His questions on Mah Nishtanah.",{yom:3,sef:3}],
+["tyis","תפארת ישראל","Tiferes Yisrael","Maharal of Prague, 16th century",{has:3,ach:3,chz:1,arg:2},3,2,"Why did Hashem give the Torah, and what do mitzvos do? The Maharal’s work for Shavuos.","Perek 1, in the weeks of Sefirah.",{yom:2,pur:2}],
+];
+const Q=[
+['What do you most want to walk away with?',[['Knowing what to actually do',{hal:3}],['Clarity about what I believe',{has:3}],['Better middos',{mus:3}],['Feeling closer to Hashem',{chs:3,mys:1}],['Really knowing Tanach',{tan:3}],['A sharper mind in learning',{gem:3,arg:1}],['Davening that means something',{tef:3}],['Our history and our gedolim',{his:3}]]],
+['Which question would keep you at the Shabbos table?',[['“Wait, are you allowed to do that on Shabbos?”',{hal:3,rules:1}],['“Why do good people suffer?”',{has:3}],['“How do I stop losing my temper?”',{mus:3}],['“Why do I feel nothing when I daven?”',{chs:3,fire:1}],['“Why didn’t Yosef ever write home?”',{tan:3,story:1}],['“Doesn’t that contradict another Gemara?”',{gem:3,arg:1}],['“What do the words of this tefillah mean?”',{tef:3}],['“What was life like in their generation?”',{his:3,story:1}]]],
+['How do you do with the original text?',[['I’d learn mostly in English',{eng:3},1],['Hebrew with a translation next to it',{},2],['Hebrew alone is fine, including Rashi',{},3],['Hebrew and Aramaic, without much help',{},4]]],
+['How much time do you have on a normal day?',[['About 5 minutes',{short:3},0,5],['About 15 minutes',{short:1},0,15],['About half an hour',{},0,30],['An hour or more',{arg:1,gem:1},0,60]]],
+['When and with whom will you learn it?',[['Alone, in a quiet spot',{mus:1,has:1}],['With a chavrusa',{gem:1,arg:2}],['With family or at the Shabbos table',{fam:3}],['In spare minutes here and there',{short:2,rules:1}]]],
+['What kind of writing pulls you in?',[['Step by step and well organized',{steps:3}],['Stories and characters',{story:3}],['Tight arguments',{arg:3}],['A real conversation or letters',{talk:3}],['Clear rulings, no extras',{rules:3}],['Something that sets me on fire',{fire:3,chs:1}]]],
+['What makes you put a sefer down?',[['Too abstract',{mys:-2,has:-1,rules:1,story:1}],['Too dry',{rules:-3,hal:-1,story:1}],['Pieces that run too long',{short:2}],['Too much rebuke',{mus:-2,chs:1}],['Too simple',{arg:2,short:-1}]]],
+['How do you feel about Kabbalah and hidden meanings?',[['That’s what I’m looking for',{mys:3}],['A little is nice',{mys:1}],['I’d rather keep it rational',{rat:3,mys:-3}],['No strong feeling',{}]]],
+['Whose voice do you want to hear?',[['Chazal themselves',{chz:3}],['The Rishonim',{ris:3}],['The great Acharonim',{ach:3}],['Someone closer to modern life',{mod:3}]]],
+['What would feel like success?',[['A siyum in the next few months',{},0,0,1],['A solid project for the year',{},0,0,2],['A companion I come back to for life',{},0,0,3],['Just enjoying it, no finish line',{short:1}]]],
+['What’s on your mind lately?',[['Worry, and trusting Hashem',{wor:3}],['Wanting to change something',{tes:3,mus:1}],['How I speak, or my temper',{spe:3,mus:1}],['Being kinder to people',{kin:3}],['Getting through a hard time',{com:3}],['What I’m here for at all',{pur:3}],['Making Shabbos and Yom Tov richer',{sha:3}],['Nothing in particular',{}],['Work, money and home life',{hom:3}]]],
+['What’s your background in Gemara?',[['Barely any, and that’s fine',{gem:-3,arg:-1}],['I follow with a teacher or translation',{chz:1}],['I learn it regularly',{gem:1,arg:1}],['Years of it, and I want more depth',{gem:2,arg:2}]]],
+['What do you already get plenty of?',[['Halacha',{hal:-3}],['Gemara',{gem:-3}],['Chumash and Nach',{tan:-3}],['Mussar',{mus:-3}],['Chassidus',{chs:-3}],['Hashkafa',{has:-3}],['Not enough of anything',{}]]],
+['You just finished learning. What happens next?',[['I say it over at the table',{fam:3,tan:1}],['I change one thing tomorrow',{mus:2,hal:1,rules:1}],['I think about it all day',{has:2,arg:1}],['I write down my own chiddush',{gem:2,arg:2}],['I daven differently',{tef:2,chs:2}]]],
+['When a line is hard, who can you ask?',[['A rebbi or teacher',{tch:.6}],['A shiur I can listen to',{}],['No one, so it should explain itself',{tch:-3,mod:1}]]],
+['What does a great page look like?',[['One pasuk or line with a short comment',{tan:2,short:2}],['An essay over a few pages',{has:1,mod:1,tan:-1,short:-1}],['Question, answer, next question',{arg:2,gem:1,talk:1}],['Numbered paragraphs',{rules:2,steps:2}],['A story with something under it',{story:3}]]],
+['How do you feel about a machlokes?',[['Give me every side',{gem:2,arg:2}],['Interesting, but what’s the conclusion?',{hal:2,steps:1}],['I’d rather skip it',{arg:-2,story:1,fire:1}]]],
+['How should a sefer talk to you?',[['Push me hard',{psh:3}],['Encourage me',{enc:3}],['Treat me as a thinking partner',{has:1,arg:1,talk:2,rat:1}],['Just teach me clearly',{steps:3}]]],
+['Why does a mitzvah matter? Whose answer do you lean toward?',[['It has a reason we can understand',{rat:3,has:1}],['It does something in worlds we can’t see',{mys:3}],['It shapes who we become',{mus:2,has:1}],['Hashem said so. Show me how to do it',{hal:2,rules:1}]]],
+['Whose tradition do you want to hear from?',[['Sephardic',{sef:3}],['Litvish and yeshivish',{lit:3}],['Chassidish',{chs:3}],['German, Torah im derech eretz',{ger:3}],['No preference',{}],['Yemenite',{tem:3}]]],
+['Which word pulls at you most?',[['Emes (truth)',{arg:1,rat:2,has:1}],['Chesed (kindness)',{kin:3}],['Simchah (joy)',{enc:2,chs:1}],['Yirah (awe)',{mus:2,tes:1}],['Chochmah (wisdom)',{gem:1,tan:1,arg:1}],['Mesorah (tradition)',{his:3,chz:1}]]],
+['It’s Sunday morning. Which shiur do you walk into?',[['Five halachos people miss',{hal:3}],['Can you prove any of this?',{has:2,rat:2}],['The rebbe and the broken fiddle',{chs:2,story:2}],['Why did Rashi pick that word?',{tan:3}],['Your worst middah, explained',{mus:3}],['Two sugyos that can’t both be right',{gem:3}],['How the Mishnah was written down',{his:3}],['What Shemoneh Esrei is asking for',{tef:3}]]],
+['Who would you most want as a chavrusa?',[['Avraham Avinu',{kin:1,has:2}],['Yosef',{story:1,tan:2}],['Moshe Rabbeinu',{hal:2,gem:1}],['Dovid HaMelech',{tef:2,fire:1,com:1}],['Shlomo HaMelech',{rat:1,has:1,mus:1,arg:1}],['Chanah',{tef:3}]]],
+['How should it fit into the year?',[['With the weekly parsha',{par:3}],['With the Yom Tov that’s coming',{yom:3}],['Start to finish, in order',{steps:2,par:-1}],['Open anywhere, any time',{short:3}]]],
+['Last one. What would make this the wrong sefer?',[['Too old-fashioned',{mod:3}],['Too mystical',{mys:-3}],['Too much law',{hal:-3,rules:-1}],['Too philosophical',{has:-3,rat:-1}],['Too intense',{psh:-3,enc:1}],['Too easy',{arg:2,tch:.5}]]]];
+const EX={wor:'ch3 eb3 ma2 me1 th2 ot1',tes:'st3 oh3 mt1 cn3 my1 ct1',spe:'cc3 ir3 ot2 cn1 py1',kin:'ac3 td3 me2 kl1 no1 ss1',com:'ak3 th3 lt2 lk2 it2 lm2 oh1 sm1',pur:'my2 dh3 nl2 dt2 as1 ta1 kz1 lm1',sha:'sk3 ph2 mb1 ca1 ns2 bh3 kl1 se1',psh:'ma3 st3 my2 ne1 ot1 ch1 ak1 mn1 eb2',enc:'lk3 kl3 ns3 ct3 oh3 sm1 tr2 td1 lt2 ta2 sb1',tch:'mn3 so3 mi2 lk2 kt2 rc3 mh3 ed2 ta1 nh1 dt1 sv2 ne2 mc2',sef:'py3 bi3 yy3 oc3 ml23 ch2 kz1 mt1 ed1 ey1 sq1 ad1',lit:'nh3 mb3 kt2 rc3 sv2 as3 ss3 ma3 me2 cc2 ac2 mg3 mc3 mh1 eb3 au2',ger:'hv3 rh3 nl3 wp1',par:'ra3 rb3 oc3 ky3 sf3 rh3 se3 kl3 ne2 ns2 mi2 hc3 bi3 ta23 mr2 ml23 tt3 mc3 ak2',hom:'ks1 yy2 cc1 bh1 ac1 ph1',tem:'mt3 ra1',eng:'nl1 rh1 lm3 wp2 bh2 sm1 hv1 ks1 dh1 ph1',yom:'bh3 gh2 se2 kl2 me22 ns2 ks1 st1 ph1 mb1'};
+const XT={};S.forEach(s=>XT[s[0]]={...s[9]});for(const t in EX)EX[t].split(' ').forEach(p=>{const id=p.slice(0,-1);if(!XT[id])throw Error(id);XT[id][t]=+p.slice(-1)});
+const PARTS=[['What you’re after',[0,10,1,12,13]],['How you learn',[2,11,3,4,14]],['What’s on the page',[5,17,15,16,6]],['Ideas and voices',[7,18,8,19,20]],['The last few',[21,22,23,9,24]]];
+const FULL=PARTS.flatMap(p=>p[1]),MODE={q:[0,1,2,3,4,5,6,7,8,9],c:FULL,x:FULL.filter(k=>k>9)};
+const E={hal:1.2,has:1.2,mus:1.2,chs:1.2,tan:1.2,gem:1.2,tef:1.2,his:1.2};
+let st={a:[],i:0,had:[],view:null,m:'q',scr:'home'};
+const tidy=o=>{if(!o||!Array.isArray(o.a))return;st=o;if(!Array.isArray(st.had))st.had=[];if(!MODE[st.m])st.m='q'};
+try{tidy(JSON.parse(localStorage.getItem('sefer-quiz')))}catch(e){}
+st.scr='home';
+const path=()=>MODE[st.m];
+let own=st;
+const TOP=['hal','has','mus','chs','tan','gem','tef','his'];
+const pick=k=>{const v=st.a[k];return Q[k][1][v]||null};
+const N=()=>Q.filter((_,k)=>pick(k)).length;
+const part=(s,o)=>{let v=0;for(const t in o[1]){if(s[4][t])v+=o[1][t]*s[4][t]*(E[t]||1)}
+ v/=Math.sqrt(Object.values(s[4]).reduce((a,b)=>a+b*b,0));
+ for(const t in o[1])if(XT[s[0]][t])v+=o[1][t]*XT[s[0]][t]*.2;
+ if(o[2]){const d=s[5]-o[2];v+=d>0?-4*d*d:d*.8}
+ if(o[4]){v+=1.2-1.3*Math.abs(s[6]-o[4])}return v};
+const rank=()=>S.map(s=>[s,Q.reduce((v,_,k)=>v+(pick(k)?part(s,pick(k)):0),0)]).sort((a,b)=>b[1]-a[1]);
+window.__quiz={S,Q,rank,set:a=>st.a=a};
+const keep=()=>{if(st.sh)return;try{localStorage.setItem('sefer-quiz',JSON.stringify(st))}catch(e){}};
+const HUE={hal:0,has:1,mus:2,chs:3,tan:4,gem:5,tef:6,his:7};
+const CC=['#1f3a5f','#20484a','#7a4a22','#3d2b56','#9a3324','#33363d','#6a2a52','#56592a'];
+const main=s=>TOP.reduce((a,b)=>(s[4][b]||0)>(s[4][a]||0)?b:a);
+$('shelf').innerHTML=S.map((s,i)=>`<button class="sp" id="s-${s[0]}" lang="he" aria-label="${s[2]}" style="background:${CC[HUE[main(s)]]};height:${158+(i*37%5)*7}px;--z:${((158+(i*37%5)*7-38)/(s[1].length*.5)).toFixed(1)}px"><span>${s[1]}</span></button>`).join('');
+
+const fresh=()=>rank().filter(r=>!st.had.includes(r[0][0]));
+let last='';
+function shelf(done){const r=done?rank():fresh(),c=N(),lim=done?S.length:r.length-Math.round(c*(r.length-12)/(st.m==='q'?9:24)),keepS=new Set(r.slice(0,Math.max(12,lim)).map(x=>x[0][0]));
+ const ord=done?r.map(x=>x[0]):S,key=(done?'r':'q')+ord.map(s=>s[0]).join();
+ if(key!==last){ord.forEach(s=>$('shelf').append($('s-'+s[0])));$('shelf').scrollLeft=0;last=key}
+ S.forEach(s=>{const e=$('s-'+s[0]);e.disabled=!done;e.hidden=!keepS.has(s[0]);e.style.opacity=done&&st.had.includes(s[0])?.4:1;e.classList.toggle('on',done&&s[0]===st.view)});
+ return keepS.size}
+const profile=()=>TOP.map((t,i)=>[NAMES[i],Q.reduce((v,_,k)=>v+Math.max(-2,(pick(k)?.[1][t])||0),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+const flat=x=>x.toLowerCase().replace(/[’'"״׳,.()-]/g,'').replace(/ch/g,'h').replace(/s\b|t\b/g,'').replace(/(.)\1+/g,'$1');
+function library(){const q=flat(st.q||'').trim().split(/\s+/).filter(Boolean),t=st.t||'';
+ $('lt').innerHTML=[['','All'],...TOP.map((k,i)=>[k,NAMES[i]]),['had','Learned']].map(([k,n])=>`<button data-t="${k}" aria-pressed="${t===k}">${n}</button>`).join('');
+ const l=S.filter(s=>(t===''||(t==='had'?st.had.includes(s[0]):main(s)===t||s[4][t]>=2))&&q.every(w=>flat([s[1],s[2],s[3],...TOP.filter(k=>s[4][k]>=2).map(k=>NAMES[TOP.indexOf(k)])].join(' ')).includes(w))).sort((a,b)=>a[2].replace(/^The /,'').localeCompare(b[2].replace(/^The /,'')));
+ $('lc').textContent=(l.length?`${l.length} of ${S.length} sefarim`:t==='had'&&!q.length?'Nothing checked off yet':'No sefer matches that. Try a shorter spelling')+(st.had.length?`, ${st.had.length} learned.`:'.');
+ $('ll').innerHTML=l.map(s=>`<div class="bk"><i style="background:${CC[HUE[main(s)]]}"></i><details><summary><b>${s[2]}</b><span>${s[1]===s[2]?'':`<bdi lang="he">${s[1]}</bdi> · `}${s[3]}</span><em>About this sefer</em></summary><p>${s[7]}</p><p><b>Start with:</b> ${s[8]}</p></details><label><input type="checkbox" id="h-${s[0]}" ${st.had.includes(s[0])?'checked':''}>Learned</label></div>`).join('')}
+let from='home';
+const openLib=()=>{from=st.scr;st.scr='lib';draw(true);$('ls').value=st.q||'';scrollTo({top:0})};
+function step(v){st.a[path()[st.i]]=v;st.i++;st.view=null;draw(true);if(st.i>=path().length)scrollTo({top:0})}
+function begin(m){const had=st.had;st={a:m==='x'?st.a:[],i:0,had,view:null,m,scr:'app'};last='';draw(true);scrollTo({top:0})}
+function draw(focus){keep();const home=st.scr==='home';if(st.sh&&home){st=own;st.scr='home'}const lib=st.scr==='lib';$('home').hidden=!home;$('lib').hidden=!lib;$('app').hidden=home||lib;if(lib){library();if(focus)$('lbt').focus({preventScroll:true});return}
+
+ if(home){const any=st.a.some(x=>x!=null),end=st.i>=path().length;$('cont').hidden=!any;$('cont').textContent=end?'See my last match':`Continue at question ${st.i+1} of ${path().length}`;wake();if(focus)$('ht').focus({preventScroll:true});return}
+ const P=path(),done=st.i>=P.length;$('quiz').hidden=done;$('res').hidden=!done;
+ if(!done){const id=P[st.i],q=Q[id],part=PARTS.findIndex(p=>p[1].includes(id));
+  $('n').textContent=(st.m==='c'?PARTS[part][0]+' · ':'')+`Question ${st.i+1} of ${P.length}`;$('back').style.visibility=st.i?'visible':'hidden';$('q').textContent=q[0];
+  $('bar').style.gap=P.length>12?'2px':'5px';$('bar').innerHTML=P.map((x,k)=>`<i class="${k<=st.i?'d':''}"${st.m==='c'&&k%5===4&&k<24?' style="margin-inline-end:6px"':''}></i>`).join('');
+  $('opts').innerHTML=q[1].map((o,k)=>`<button data-k="${k}" aria-pressed="${st.a[id]===k}">${o[0]}</button>`).join('');const left=shelf(false),pr=profile();
+  $('sub').textContent=N()?`${left} sefarim still on the shelf.`+(st.m!=='q'&&N()>4&&pr[1]?` You’re leaning toward ${pr[0][0]} and ${pr[1][0]}.`:''):`${P.length} questions, ${left} sefarim. The shelf narrows as you answer.`;if(focus)$('q').focus({preventScroll:true});return}
+ const f=fresh();if(!st.view||!S.some(s=>s[0]===st.view))st.view=(f[0]||rank()[0])[0][0];
+ const s=S.find(s=>s[0]===st.view),top=st.sh?st.view===st.sh.v:f[0]&&f[0][0]===s,min=(pick(3)||[])[3]||15;keep();
+ const T=st.sh?'Their':'Your';$('shb').hidden=!st.sh;$('hp').textContent=T+' learning profile';$('hw').textContent='Why it fits '+(st.sh?'them':'you');$('hc').textContent=T+' pace';$('edit').hidden=$('again').hidden=!!st.sh;$('share').hidden=!!st.sh||!top;
+ $('sub').textContent=top?T+' match is off the shelf.':'Looking at another sefer from the shelf.';
+ $('he').textContent=s[1];$('en').textContent=s[2];$('by').textContent=s[3];$('what').textContent=s[7];$('start').textContent=s[8];
+ const w=Q.map((q,k)=>[k,pick(k)?part(s,pick(k)):0]).filter(x=>x[1]>.4&&x[0]!==2&&pick(x[0])&&Object.keys(pick(x[0])[1]).length+(pick(x[0])[4]||0)).sort((a,b)=>b[1]-a[1]).slice(0,st.m==='q'?3:5);
+ const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lv=(pick(2)||[])[2];
+ $('why').innerHTML=(N()<4?`<li>${st.sh?'They':'You'} answered ${N()} of ${st.m==='q'?10:25}, so this is a loose match. Fill in more for a closer one.</li>`:'')+w.map(([k])=>`<li>${Q[k][0]} <b>${esc(pick(k)[0])}</b></li>`).join('')+(!lv?'':lv>=s[5]?`<li>The text is within the level ${st.sh?'they':'you'} chose.</li>`:`<li>It’s a stretch for the level ${st.sh?'they':'you'} chose, so use a translation or a shiur.</li>`);
+ $('pace').textContent=({5:'With 5 minutes, take one small piece a day and reread it before moving on.',15:'With 15 minutes, learn one section a day and use Shabbos to review the week.',30:'With half an hour, learn new material for 20 minutes and review for 10.',60:'With an hour, split it: new text first, then commentary and review.'})[min]+({1:' It’s short enough to finish within months.',2:' Treat it as a project for the year.',3:' It’s a long-term companion, so measure consistency, not pages.'})[s[6]];
+ const nx=st.sh&&top&&st.sh.n.length?st.sh.n.map(x=>[S.find(s=>s[0]===x)]):f.filter(r=>r[0]!==s).slice(0,st.m==='q'?2:4);$('nh').textContent=top?'Also a strong match':T+' top matches';
+ $('next').innerHTML=nx.map(([x])=>`<button data-id="${x[0]}"><b>${x[2]}</b>${x[7].split(/[.:] /)[0].replace(/\.$/,'')}.</button>`).join('');
+ const pr=profile();$('prof').hidden=st.m==='q'||!pr.length;$('pb').innerHTML=pr.map(([n,v])=>`<div><span>${n}</span><i style="width:${Math.max(4,v/pr[0][1]*100)}%"></i></div>`).join('');$('more').hidden=st.m!=='q'||!!st.sh;
+ $('put').hidden=!st.had.length;$('had').hidden=!!st.sh||st.had.includes(s[0])||f.length<2;shelf(true);if(focus)$('en').focus({preventScroll:true})}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;step(+b.dataset.k)};
+$('skip').onclick=()=>step(-1);
+$('put').onclick=()=>{st.had=[];st.view=null;draw(true)};
+$('back').onclick=()=>{st.i--;draw(true)};
+$('edit').onclick=()=>{if(st.m==='x')st.m='c';st.i=0;st.view=null;draw(true)};
+$('again').onclick=()=>begin(st.m==='q'?'q':'c');
+$('more').onclick=()=>begin('x');
+document.querySelectorAll('[data-lib]').forEach(b=>b.onclick=openLib);
+$('lback').onclick=()=>{st.scr=from;st.view=null;last='';draw(true);scrollTo({top:0})};
+$('ls').oninput=()=>{st.q=$('ls').value;library()};
+$('lt').onclick=e=>{const b=e.target.closest('button');if(b){st.t=b.dataset.t;library();document.querySelector(`#lt [data-t="${st.t}"]`).focus()}};
+$('ll').onchange=e=>{const id=e.target.id.slice(2);st.had=e.target.checked?[...new Set([...st.had,id])]:st.had.filter(x=>x!==id);keep();$('lc').textContent=$('lc').textContent.replace(/(, \d+ learned)?\.$/,st.had.length?`, ${st.had.length} learned.`:'.')};
+$('toHome').onclick=()=>{st.scr='home';draw(true);scrollTo({top:0})};
+$('cont').onclick=()=>{st.scr='app';last='';draw(true);scrollTo({top:0})};
+$('home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)begin(b.dataset.m)});
+$('had').onclick=()=>{st.had.push(st.view);st.view=null;draw(true);scrollTo({top:0})};
+$('next').onclick=e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.id;draw(true);scrollTo({top:0})}};
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){st.view=b.id.slice(2);draw(false)}};
+$('mine').onclick=()=>{history.replaceState(null,'',URL0);st=own;st.scr='home';last='';draw(true);scrollTo({top:0})};
+const URL0=location.href.split('#')[0];
+const runners=()=>fresh().filter(r=>r[0][0]!==st.view).slice(0,st.m==='q'?2:4).map(r=>r[0]);
+// #match-q-<one character per answer>-<sefer>-<runners-up>; question 10 is personal, so it is never put in the link
+const code=()=>{const m=st.m==='q'?'q':'c',n=m==='q'?10:25;return['match',m,Array.from({length:n},(_,k)=>k!==10&&pick(k)?st.a[k]:'s').join(''),st.view,...runners().map(s=>s[0])].join('-')};
+function decode(x){const p=(x||'').replace(/^#/,'').split('-');if(p[0]!=='match'||!MODE[p[1]]||!/^[0-9s]{10,25}$/.test(p[2]||'')||!S.some(s=>s[0]===p[3]))return null;
+ return{a:[...p[2]].map((c,k)=>c!=='s'&&Q[k]&&Q[k][1][+c]?+c:-1),i:99,had:[],view:p[3],m:p[1],scr:'app',sh:{v:p[3],n:p.slice(4,8).filter(x=>S.some(s=>s[0]===x))}}}
+function openShared(){const d=decode(location.hash);if(!d)return false;if(!st.sh)own=st;st=d;last='';return true}
+addEventListener('hashchange',()=>{if(openShared()){if($('sd').open)$('sd').close();draw(true);scrollTo({top:0})}});
+function picture(){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=document.createElement('canvas');let g=c.getContext('2d');
+ const serif='"Frank Ruhl Libre",Georgia,serif',sans='Assistant,system-ui,sans-serif';
+ const lines=(t,w)=>{const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}if(l)o.push(l);return o};
+ const run=H2=>{let y=P2;const paint=H2>0;if(paint){g.fillStyle='#5c1420';g.fillRect(0,0,W2,H2)}
+  const text=(t,font,col,lh,x=P2,w=W2-2*P2)=>{g.font=font;g.textAlign='left';g.direction='ltr';g.textBaseline='alphabetic';for(const l of lines(t,w)){y+=lh;if(paint){g.fillStyle=col;g.fillText(l,x,y)}}};
+  text('Find your next sefer',`700 34px ${sans}`,'#f3cf7a',34);y+=44;
+  const top=y,bw=270,bh=378,b={s,c:CC[HUE[main(s)]]};
+  if(paint){g.fillStyle='#3b0c14';g.fillRect(P2+14,top+16,bw,bh);g.fillStyle=b.c;g.fillRect(P2,top,bw,bh);g.fillStyle='#0003';g.fillRect(P2,top,24,bh);g.strokeStyle='#e2bd6c';g.lineWidth=5;g.strokeRect(P2+40,top+22,bw-62,bh-44);g.lineWidth=2;g.strokeRect(P2+51,top+33,bw-84,bh-66);
+   const w=s[1].split(' ');let z=64;const f=()=>{g.font=`700 ${z}px ${serif}`;return Math.max(...w.map(x=>g.measureText(x).width))};while(f()>164&&z>24)z--;g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';w.forEach((x,k)=>g.fillText(x,P2+bw/2+9,top+bh/2-14+(k-(w.length-1)/2)*z*1.08))}
+  const x=P2+bw+56,w=W2-x-P2;y=top-6;text(s[2],`700 64px ${serif}`,'#fff',68,x,w);y+=12;text(s[3],`400 30px ${sans}`,'#f3d6da',40,x,w);y+=14;text(s[7],`400 31px ${sans}`,'#fff',42,x,w);
+  y=Math.max(y,top+bh+20)+34;
+  const head=t=>{y+=16;text(t,`700 40px ${serif}`,'#f3cf7a',44);y+=6};
+  if(st.m!=='q'){const pr=profile().slice(0,5);if(pr.length){head('Learning profile');for(const[n,v]of pr){y+=44;if(paint){g.font=`700 29px ${sans}`;g.fillStyle='#fff';g.textAlign='left';g.fillText(n,P2,y);g.fillStyle='#f3cf7a';g.fillRect(P2+190,y-22,Math.max(20,(W2-2*P2-190)*v/pr[0][1]),24)}}y+=22}}
+  const why=[...$('why').children].map((e,k)=>[e.textContent,k]).filter(([t])=>!t.startsWith(Q[10][0]));
+  if(why.length){head('Why it fits');for(const[t]of why){const y0=y;text(t,`400 30px ${sans}`,'#fff',41,P2+30,W2-2*P2-30);if(paint){g.fillStyle='#f3cf7a';g.beginPath();g.arc(P2+9,y0+31,6,0,7);g.fill()}y+=6}y+=16}
+  head('Where to start');text(s[8],`400 31px ${sans}`,'#fff',42);y+=22;head('Pace');text($('pace').textContent,`400 31px ${sans}`,'#fff',42);y+=22;
+  head('Also a strong match');for(const n of runners())text(n[1]===n[2]?n[2]:n[2]+' · '+n[1],`700 31px ${sans}`,'#fff',44);
+  return y+P2};
+ c.width=W2;c.height=10;const H2=Math.ceil(run(0));c.height=H2;g=c.getContext('2d');run(H2);return c}
+let pcv=null;const say=t=>$('sm').textContent=t;
+const words=()=>{const s=S.find(s=>s[0]===st.view);return`My next sefer: ${s[2]} (${s[1]})\n${s[3]}\n\nStart with: ${s[8]}\n\nSee my result: ${URL0}#${code()}`};
+const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch(e){say('Copying was blocked. Select the link and copy it yourself.');$('lk').select()}};
+$('share').onclick=()=>{pcv=picture();$('pic').src=pcv.toDataURL('image/png');$('lk').value=URL0+'#'+code();$('mn').hidden=st.m==='q'||!pick(10);say('');$('sd').showModal()};
+$('sdx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};$('lk').onfocus=()=>$('lk').select();
+$('cl').onclick=()=>put($('lk').value,'Link copied');$('ct').onclick=()=>put(words(),'Text copied');
+$('cp').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>pcv.toBlob(r,'image/png'))})]);say('Picture copied')}catch(e){say('Copying pictures is blocked here. Press and hold or right-click the picture instead.')}};
+$('sv').hidden=false;$('sv').onclick=()=>pcv.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='my-next-sefer.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);say('Picture saved')},'image/png');
+if(navigator.canShare){const file=b=>new File([b],'my-next-sefer.png',{type:'image/png'});if(navigator.canShare({files:[file(new Blob(['x'],{type:'image/png'}))]})){$('ss').hidden=false;$('ss').onclick=()=>pcv.toBlob(async b=>{try{await navigator.share({files:[file(b)],text:words()})}catch(e){if(e.name!=='AbortError')say('Sharing didn’t work. Copy the link instead.')}},'image/png')}}
+// Landing page: every sefer is a small 3D book that springs toward a scroll-driven layout.
+const cv=$('cv'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const BW=100,BH=140,TH=28,R=2,rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const LIVE=[];{const by=TOP.map(t=>S.filter(s=>main(s)===t).sort(()=>Math.random()-.5));for(let k=0;LIVE.length<88&&k<14;k++)by.forEach(l=>{if(l[k]&&LIVE.length<88)LIVE.push(l[k])});LIVE.sort((a,b)=>TOP.indexOf(main(a))-TOP.indexOf(main(b)))}
+const B=LIVE.map((s,i)=>({s,i,c:CC[HUE[main(s)]],top:TOP.indexOf(main(s)),x:0,y:0,vx:0,vy:0,r:0,a:0,k:.1,spin:0,ready:false}));
+const cnt=TOP.map((_,t)=>B.filter(b=>b.top===t));cnt.forEach(l=>l.forEach((b,j)=>b.j=j));
+const NAMES=['Halacha','Hashkafa','Mussar','Chassidus','Tanach','Gemara','Tefillah','History'];
+function sprite(w,h,f){const c=document.createElement('canvas');c.width=w*R;c.height=h*R;const g=c.getContext('2d');g.scale(R,R);f(g);return c}
+function paint(){for(const b of B){
+ b.cover=sprite(BW,BH,g=>{g.fillStyle=b.c;g.fillRect(0,0,BW,BH);g.fillStyle='#0003';g.fillRect(0,0,9,BH);g.strokeStyle='#e2bd6c';g.lineWidth=2;g.strokeRect(15,8,BW-23,BH-16);g.lineWidth=.8;g.strokeRect(19,12,BW-31,BH-24);
+  g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';g.direction=/[א-ת]/.test(b.s[1])?'rtl':'ltr';const w=b.s[1].split(' ');let z=25;const fit=()=>{g.font=`700 ${z}px "Frank Ruhl Libre",serif`;return Math.max(...w.map(x=>g.measureText(x).width))};while(fit()>62&&z>9)z--;
+  w.forEach((x,k)=>g.fillText(x,BW/2+3,BH/2-10+(k-(w.length-1)/2)*z*1.05));g.save();g.translate(BW/2+3,BH-29);g.rotate(Math.PI/4);g.fillRect(-4,-4,8,8);g.restore()});
+ b.spine=sprite(TH,BH,g=>{g.fillStyle=b.c;g.fillRect(0,0,TH,BH);g.fillStyle='#fff3';g.fillRect(0,0,3,BH);g.fillStyle='#0004';g.fillRect(TH-4,0,4,BH);g.fillStyle='#e2bd6c';g.fillRect(0,8,TH,2.5);g.fillRect(0,BH-10.5,TH,2.5);
+  g.translate(TH/2,BH/2);g.rotate(Math.PI/2);g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';g.direction=/[א-ת]/.test(b.s[1])?'rtl':'ltr';let z=18;do g.font=`700 ${z}px "Frank Ruhl Libre",serif`;while(g.measureText(b.s[1]).width>BH-30&&z-->9);g.fillText(b.s[1],0,1)})}}
+let W=0,H=0,small=false,pos=0,prev=0,ptr=null,raf=0,star=0,starT=0;
+function size(){const d=Math.min(devicePixelRatio||1,2),q=$('stage').getBoundingClientRect();W=q.width;H=q.height;if(!W)return;small=W<600;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+// each layout returns x,y,rotation,turn (0 cover, PI/2 spine),scale
+const L=[
+(b,t)=>{const i=b.i,k=(small?.42:.6)*(.7+rnd(i,3)*.6),side=!small&&i%3===0;let x=rnd(i,1),y=rnd(i,2);
+ if(side)x=i%2?x*.17:1-x*.17;else y=i%2?y*(small?.2:.21):1-y*(small?.2:.2);
+ return[x*W+Math.sin(t*.5+i)*16,y*H+Math.cos(t*.7+i*2)*14,(rnd(i,4)-.5)*.9+Math.sin(t*.4+i)*.12,Math.sin(t*.35+i*1.7)*.9,k]},
+(b,t)=>{const u=b.i/B.length,a=b.i*2.4+t*.7,y0=small?.36:.02,rad=(small?W*.42:Math.min(W*.26,H*.5))*(.35+u*.75),z=Math.sin(a);
+ return[(small?W*.5:W*.72)+Math.cos(a)*rad,H*(1-u*(1-y0)-.02)+z*22,Math.cos(a)*.25,a,(small?.3:.42)*(1+z*.35),z]},
+(b,t)=>{const cols=small?4:8,row=small?Math.floor(b.top/4):0,col=b.top%cols,cw=(W-(small?16:W*.08))/cols,k=Math.min((cw-8)/BH,small?.6:.92),mx=Math.max(...cnt.map(l=>l.length)),base=small?(row?H-34:H*.62):H-54,k2=Math.min(k,(small?H*.27:H*.55)/(mx*TH));
+ return[(small?8:W*.04)+cw*(col+.5)+(rnd(b.i,5)-.5)*5,base-(b.j+.5)*TH*k2,-Math.PI/2+(rnd(b.i,6)-.5)*.06,Math.PI/2,k2]},
+(b,t)=>{const k=small?.55:.78,rows=Math.ceil(B.length/Math.floor(W*.94/(TH*k+1.5))),per=Math.ceil(B.length/rows),q=Math.floor(b.i/per),n=Math.min(per,B.length-q*per),gap=BH*k+14;
+ if(b.i===star)return[W/2,H*(small?.47:.48),Math.sin(t)*.05,Math.sin(t*1.3)*.45,small?1.35:1.75,9];
+ return[W/2+((b.i%per)-(n-1)/2)*(TH*k+1.5),H-18-(rows-1-q)*gap-BH*k/2,0,Math.PI/2,k]},
+(b,t)=>{const k=small?.42:.62,up=b.i%2,half=Math.ceil(B.length/2),sp=Math.max((W+120)/half,TH*k+4),len=sp*half,x=((((b.i>>1)*sp+(up?-1:1)*t*26)%len)+len)%len-60;
+ return[x,up?BH*k*.32:H-BH*k*.32,Math.sin(t*3+b.i)*.07,Math.PI/2+Math.sin(t+b.i)*.25,k]}];
+function where(){const v=innerHeight||1;let p=0;for(let k=1;k<5;k++)p+=Math.min(1,Math.max(0,1-$('s'+k).getBoundingClientRect().top/(v*.85)));return p}
+const ease=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,mix=(a,b,f)=>a+(b-a)*f;
+function book(x,y,r,a,k,b){const co=Math.cos(a),si=Math.sin(a),cw=BW*Math.abs(co),sw=TH*Math.abs(si),tot=cw+sw;cx.save();cx.translate(x,y);cx.rotate(r);cx.scale(k,k);
+ const spineLeft=si*co>=0,x0=-tot/2,sx=spineLeft?x0:x0+cw,cxx=spineLeft?x0+sw:x0;
+ if(cw>.5){if(co>0)cx.drawImage(b.cover,cxx,-BH/2,cw,BH);else{cx.fillStyle=b.c;cx.fillRect(cxx,-BH/2,cw,BH)}cx.fillStyle=`rgba(0,0,0,${.32*(1-Math.abs(co))})`;cx.fillRect(cxx,-BH/2,cw,BH)}
+ if(sw>.5){if(si>0)cx.drawImage(b.spine,sx,-BH/2,sw,BH);else{cx.fillStyle='#f1e2c4';cx.fillRect(sx,-BH/2,sw,BH);cx.fillStyle=b.c;cx.fillRect(sx,-BH/2,sw,4);cx.fillRect(sx,BH/2-4,sw,4)}}
+ cx.restore()}
+function frame(now){raf=0;if(st.scr!=='home'||document.hidden)return;const t=calm.matches?0:now/1000,go=where();prev=pos;pos=calm.matches?go:mix(pos,go,.14);const push=(pos-prev)*60;
+ if(!calm.matches&&now-starT>2600){starT=now;star=(star+37)%B.length}
+ const k0=Math.min(3,Math.floor(pos)),fr=pos-k0;cx.clearRect(0,0,W,H);
+ const near=k=>Math.max(0,1-Math.abs(pos-k)*2.4),out=[];
+ if(near(3)){const k=small?.55:.78,rows=Math.ceil(B.length/Math.floor(W*.94/(TH*k+1.5))),per=Math.ceil(B.length/rows);cx.globalAlpha=near(3);cx.fillStyle='#a8713f';for(let q=0;q<rows;q++)cx.fillRect(W*.02,H-18-q*(BH*k+14),W*.96,8);cx.globalAlpha=1}
+ for(const b of B){const f=ease(Math.min(1,Math.max(0,fr*1.5-rnd(b.i,8)*.5))),p=L[k0](b,t),q=L[k0+1](b,t);
+  const tx=mix(p[0],q[0],f),arc=Math.sin(f*Math.PI)*(rnd(b.i,9)-.5)*H*.25,ty=mix(p[1],q[1],f)+arc;
+  let ta=mix(p[3]%(Math.PI*2),q[3]%(Math.PI*2),f),tk=mix(p[4],q[4],f);
+  if(!b.ready||calm.matches){b.x=tx;b.y=calm.matches?ty:ty-H*(1+rnd(b.i,7));b.k=tk;b.ready=true}
+  if(pos>3.9&&Math.abs(tx-b.x)>W*.7){b.x=tx;b.y=ty}
+  b.vx+=(tx-b.x)*.02;b.vy+=(ty-b.y)*.02;
+  if(ptr){const dx=b.x-ptr.x,dy=b.y-ptr.y,d=Math.hypot(dx,dy)||1,rr=small?70:120;if(d<rr){const g=(1-d/rr)*2.2;b.vx+=dx/d*g;b.vy+=dy/d*g}}
+  b.vx*=.84;b.vy*=.84;if(!calm.matches){b.x+=b.vx;b.y+=b.vy}
+  b.spin*=.965;b.sa=(b.sa||0)+b.spin;if(Math.abs(b.spin)<.02){const m=Math.round(b.sa/(Math.PI*2))*Math.PI*2;b.sa=mix(b.sa,m,.12)}
+  b.k=mix(b.k,tk,.12);b.r=mix(p[2],q[2],f)+b.vx*.012+push*.02*(rnd(b.i,4)-.5);b.a=ta+b.sa;b.z=mix(p[5]||0,q[5]||0,f)+(Math.abs(b.spin)>.05?20:0)+(b.k>1?10:0);out.push(b)}
+ out.sort((a,b)=>a.z-b.z).forEach(b=>book(b.x,b.y,b.r,b.a,b.k,b));
+ if(near(2)){cx.globalAlpha=near(2);cx.fillStyle='#fff';cx.textAlign='center';cx.direction='ltr';cx.font=`700 ${small?14:18}px Assistant,sans-serif`;const cols=small?4:8,cw=(W-(small?16:W*.08))/cols;NAMES.forEach((n,i)=>cx.fillText(n,(small?8:W*.04)+cw*(i%cols+.5),small?(i>3?H-14:H*.62+20):H-26));cx.globalAlpha=1}
+ raf=requestAnimationFrame(frame)}
+const wake=()=>{if(!raf&&st.scr==='home')raf=requestAnimationFrame(frame)};
+new ResizeObserver(()=>{size();wake()}).observe($('stage'));document.addEventListener('visibilitychange',wake);
+const at=e=>{const q=cv.getBoundingClientRect();return{x:e.clientX-q.left,y:e.clientY-q.top}};
+$('home').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ptr=at(e)});$('home').addEventListener('pointerleave',()=>ptr=null);
+let tipT=0;
+cv.addEventListener('click',e=>{const p=at(e);let best=null,bd=1e9;for(const b of B){const d=Math.hypot(b.x-p.x,b.y-p.y)-(b.z>=9?60:0);if(d<bd){bd=d;best=b}}if(!best||bd>90)return;
+ if(!calm.matches){best.spin=.5;best.vy-=14;for(const b of B){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1;if(b!==best&&d<220){b.vx+=dx/d*(1-d/220)*26;b.vy+=dy/d*(1-d/220)*26}}}
+ const tp=$('tip');tp.textContent='';const n=document.createElement('b');n.textContent=best.s[2];tp.append(n,' · '+NAMES[best.top]);tp.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tp.classList.remove('on'),2600)});
+paint();size();
+if(document.fonts)Promise.all([document.fonts.load('700 20px "Frank Ruhl Libre"','אבג'),document.fonts.load('700 16px Assistant')]).then(paint,()=>{});
+const go=d=>{const live=d&&Array.isArray(d.a);if(live)tidy(d);if(!st.sh)own=st;if(!live)openShared();draw(false)};
+go();
+}</script></body></html>
