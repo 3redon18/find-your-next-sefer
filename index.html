@@ -109,7 +109,7 @@ h2{font-size:clamp(26px,4vw,36px);margin:6px 0 18px;outline:0}
 #why{margin:0;padding-inline-start:20px}#why li{margin:4px 0}
 #shb{background:var(--tint);border-radius:10px;padding:18px 20px;margin-bottom:28px!important;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}#shb p{margin:0;flex:1 1 280px}#shb button,#sd button{min-height:48px;padding:8px 20px;border-radius:8px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700}#shb button,#sd .p{background:var(--act);color:var(--bg)}
 #sd{width:min(820px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:14px;padding:22px;background:var(--bg);color:var(--ink);overflow:auto}#sd::backdrop{background:#1a0509cc}#sdh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}#sd h2{margin:0;font-size:28px}
-#sdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}#pic{display:block;width:100%;height:auto;border-radius:8px;-webkit-touch-callout:default}#sdb{display:flex;flex-direction:column;gap:10px}#sdb label{font-weight:700}#lk{min-height:48px;width:100%;padding:8px 12px;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:1.5px solid var(--line);border-radius:8px}#sd .note{margin:4px 0 0}#sm{min-height:1.5em;font-weight:700}
+#sdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}#pic{display:block;width:100%;height:auto;border-radius:8px;-webkit-touch-callout:default}#sdb{display:flex;flex-direction:column;gap:10px}#pv{margin:0 0 4px;padding:12px 14px;border-radius:8px;background:var(--tint)}.ck{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:600;cursor:pointer}.ck input{width:22px;height:22px;margin:0;accent-color:var(--act)}#sd #fl{border:0;text-decoration:underline;text-underline-offset:4px;font-size:15px}#lk{min-height:48px;width:100%;padding:8px 12px;font:inherit;font-size:16px;color:inherit;background:var(--tint);border:1.5px solid var(--line);border-radius:8px}#sd .note{margin:4px 0 0}#sm{min-height:1.5em;font-weight:700}
 @media(max-width:600px){#sdg{grid-template-columns:minmax(0,1fr)}#sdb{order:-1}}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .act button{min-height:48px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:700}
@@ -122,19 +122,19 @@ aside h3:first-child{margin-top:0!important}
 </style>
 <main>
 <section id="quiz"><div id="bar"></div><div class="meta"><span id="n"></span><span><button class="txt" id="back">Back</button> <button class="txt" id="skip">Skip</button></span></div><h2 id="q" tabindex="-1"></h2><div id="opts"></div></section>
-<section id="shb" hidden><p><b>Someone shared their match with you.</b> Want to see which sefer comes down for you?</p><button id="mine">Find my own match</button></section>
+<section id="shb" hidden><p><b>Someone shared their next sefer with you.</b> Want to see which one comes down for you?</p><button id="mine">Find my own match</button></section>
 <section id="res" hidden><div>
 <div id="he" lang="he"></div><h2 id="en" tabindex="-1"></h2><p id="by"></p>
 <h3>What it is</h3><p id="what"></p>
 <div id="prof" hidden><h3 id="hp">Your learning profile</h3><div id="pb"></div></div><div id="whyb"><h3 id="hw">Why it fits you</h3><ul id="why"></ul></div>
 <h3>Where to start</h3><p id="start"></p>
-<h3 id="hc">Your pace</h3><p id="pace"></p>
-<div class="act"><button class="p" id="share">Share my result</button><button id="had">I’ve learned this one</button><button id="more">Answer 15 more for a closer match</button><button id="edit">Change answers</button><button id="again">Start over</button><button id="put">Put learned sefarim back</button></div>
-</div><aside><h3 id="nh">Also a strong match</h3><div id="next"></div><p class="note">The shelf is now in order of fit, best first. Scroll it and tap any spine to read about it.</p><p class="note" style="margin-top:12px!important">This quiz weighs taste, level and time. A rav or rebbi who knows you can weigh the rest, especially for practical halacha.</p></aside></section>
+<div id="pcb"><h3 id="hc">Your pace</h3><p id="pace"></p></div>
+<div class="act"><button class="p" id="share">Share my sefer</button><button id="had">I’ve learned this one</button><button id="more">Answer 15 more for a closer match</button><button id="edit">Change answers</button><button id="again">Start over</button><button id="put">Put learned sefarim back</button></div>
+</div><aside><h3 id="nh">Also a strong match</h3><div id="next"></div><p class="note" id="fit">The shelf is now in order of fit, best first. Scroll it and tap any spine to read about it.</p><p class="note" style="margin-top:12px!important">This quiz weighs taste, level and time. A rav or rebbi who knows you can weigh the rest, especially for practical halacha.</p></aside></section>
 </main></div>
-<dialog id="sd" aria-labelledby="sdt"><div id="sdh"><h2 id="sdt">Share your result</h2><button id="sdx">Close</button></div>
-<div id="sdg"><div><img id="pic" alt="Picture of your result"><p class="note">Press and hold the picture, or right-click it, to save or send it.</p></div>
-<div id="sdb"><label for="lk">Link to this result</label><input id="lk" readonly><button class="p" id="ss" hidden>Send to someone</button><button class="p" id="cl">Copy link</button><button id="cp">Copy picture</button><button id="sv" hidden>Save picture</button><button id="ct">Copy as text</button><p id="sm" class="note" role="status"></p><p class="note">Anyone who opens the link sees this sefer, the runners-up and the answers behind them.<span id="mn"> Your answer to “What’s on your mind lately?” is left out.</span></p></div></div></dialog>
+<dialog id="sd" aria-labelledby="sdt"><div id="sdh"><h2 id="sdt">Share your sefer</h2><button id="sdx">Close</button></div>
+<div id="sdg"><div><img id="pic" alt="Picture of your sefer to share"><p class="note">Press and hold the picture, or right-click it, to save or send it.</p></div>
+<div id="sdb"><p id="pv"><b>Only the sefer is shared.</b> Your answers, your level and your daily time stay with you.</p><label class="ck"><input type="checkbox" id="kr">Add my runners-up</label><label class="ck" id="kpl"><input type="checkbox" id="kp">Add my topic mix</label><button class="p" id="ss" hidden>Send to someone</button><button class="p" id="cl">Copy link</button><button id="cp">Copy picture</button><button id="sv" hidden>Save picture</button><button id="ct">Copy as text</button><input id="lk" readonly aria-label="Link to this sefer"><p id="sm" class="note" role="status"></p><button id="fl" hidden>Save my full result, just for me</button></div></div></dialog>
 <script>{
 const $=i=>document.getElementById(i),C=['#1f3a5f','#7a4a22','#20484a','#3d2b56','#9a3324','#33363d'];
 // id, Hebrew, English, author, tags, level 1-4, size 1-3, description, start
@@ -410,7 +410,7 @@ $('shelf').innerHTML=S.map((s,i)=>`<button class="sp" id="s-${s[0]}" lang="he" a
 
 const fresh=()=>rank().filter(r=>!st.had.includes(r[0][0]));
 let last='';
-function shelf(done){const r=done?rank():fresh(),c=N(),lim=done?S.length:r.length-Math.round(c*(r.length-12)/(st.m==='q'?9:24)),keepS=new Set(r.slice(0,Math.max(12,lim)).map(x=>x[0][0]));
+function shelf(done){const lead=st.sh?[st.sh.v,...st.sh.n]:[],r=st.sh?[...S].sort((a,b)=>(lead.includes(b[0])-lead.includes(a[0]))||(lead.indexOf(a[0])-lead.indexOf(b[0]))).map(s=>[s,0]):done?rank():fresh(),c=N(),lim=done?S.length:r.length-Math.round(c*(r.length-12)/(st.m==='q'?9:24)),keepS=new Set(r.slice(0,Math.max(12,lim)).map(x=>x[0][0]));
  const ord=done?r.map(x=>x[0]):S,key=(done?'r':'q')+ord.map(s=>s[0]).join();
  if(key!==last){ord.forEach(s=>$('shelf').append($('s-'+s[0])));$('shelf').scrollLeft=0;last=key}
  S.forEach(s=>{const e=$('s-'+s[0]);e.disabled=!done;e.hidden=!keepS.has(s[0]);e.style.opacity=done&&st.had.includes(s[0])?.4:1;e.classList.toggle('on',done&&s[0]===st.view)});
@@ -437,16 +437,17 @@ function draw(focus){keep();const home=st.scr==='home';if(st.sh&&home){st=own;st
   $('sub').textContent=N()?`${left} sefarim still on the shelf.`+(st.m!=='q'&&N()>4&&pr[1]?` You’re leaning toward ${pr[0][0]} and ${pr[1][0]}.`:''):`${P.length} questions, ${left} sefarim. The shelf narrows as you answer.`;if(focus)$('q').focus({preventScroll:true});return}
  const f=fresh();if(!st.view||!S.some(s=>s[0]===st.view))st.view=(f[0]||rank()[0])[0][0];
  const s=S.find(s=>s[0]===st.view),top=st.sh?st.view===st.sh.v:f[0]&&f[0][0]===s,min=(pick(3)||[])[3]||15;keep();
- const T=st.sh?'Their':'Your';$('shb').hidden=!st.sh;$('hp').textContent=T+' learning profile';$('hw').textContent='Why it fits '+(st.sh?'them':'you');$('hc').textContent=T+' pace';$('edit').hidden=$('again').hidden=!!st.sh;$('share').hidden=!!st.sh||!top;
- $('sub').textContent=top?T+' match is off the shelf.':'Looking at another sefer from the shelf.';
+ const T=st.sh?'Their':'Your';$('shb').hidden=!st.sh;$('hp').textContent=st.sh?'Their topic mix':'Your learning profile';$('hw').textContent='Why it fits '+(st.sh?'them':'you');$('hc').textContent=T+' pace';$('edit').hidden=$('again').hidden=!!st.sh;$('share').hidden=!!st.sh||!top;
+ $('whyb').hidden=$('pcb').hidden=$('fit').hidden=!!st.sh;
+ $('sub').textContent=st.sh&&top?'This sefer was shared with you.':top?T+' match is off the shelf.':'Looking at another sefer from the shelf.';
  $('he').textContent=s[1];$('en').textContent=s[2];$('by').textContent=s[3];$('what').textContent=s[7];$('start').textContent=s[8];
  const w=Q.map((q,k)=>[k,pick(k)?part(s,pick(k)):0]).filter(x=>x[1]>.4&&x[0]!==2&&pick(x[0])&&Object.keys(pick(x[0])[1]).length+(pick(x[0])[4]||0)).sort((a,b)=>b[1]-a[1]).slice(0,st.m==='q'?3:5);
  const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),lv=(pick(2)||[])[2];
  $('why').innerHTML=(N()<4?`<li>${st.sh?'They':'You'} answered ${N()} of ${st.m==='q'?10:25}, so this is a loose match. Fill in more for a closer one.</li>`:'')+w.map(([k])=>`<li>${Q[k][0]} <b>${esc(pick(k)[0])}</b></li>`).join('')+(!lv?'':lv>=s[5]?`<li>The text is within the level ${st.sh?'they':'you'} chose.</li>`:`<li>It’s a stretch for the level ${st.sh?'they':'you'} chose, so use a translation or a shiur.</li>`);
  $('pace').textContent=({5:'With 5 minutes, take one small piece a day and reread it before moving on.',15:'With 15 minutes, learn one section a day and use Shabbos to review the week.',30:'With half an hour, learn new material for 20 minutes and review for 10.',60:'With an hour, split it: new text first, then commentary and review.'})[min]+({1:' It’s short enough to finish within months.',2:' Treat it as a project for the year.',3:' It’s a long-term companion, so measure consistency, not pages.'})[s[6]];
- const nx=st.sh&&top&&st.sh.n.length?st.sh.n.map(x=>[S.find(s=>s[0]===x)]):f.filter(r=>r[0]!==s).slice(0,st.m==='q'?2:4);$('nh').textContent=top?'Also a strong match':T+' top matches';
+ const nx=st.sh?(top?st.sh.n:[st.sh.v]).map(x=>[S.find(s=>s[0]===x)]):f.filter(r=>r[0]!==s).slice(0,st.m==='q'?2:4);$('nh').hidden=!nx.length;$('nh').textContent=top?'Also a strong match':st.sh?'The sefer they shared':'Your top matches';
  $('next').innerHTML=nx.map(([x])=>`<button data-id="${x[0]}"><b>${x[2]}</b>${x[7].split(/[.:] /)[0].replace(/\.$/,'')}.</button>`).join('');
- const pr=profile();$('prof').hidden=st.m==='q'||!pr.length;$('pb').innerHTML=pr.map(([n,v])=>`<div><span>${n}</span><i style="width:${Math.max(4,v/pr[0][1]*100)}%"></i></div>`).join('');$('more').hidden=st.m!=='q'||!!st.sh;
+ const pr=st.sh?(top?st.sh.p:[]):profile();$('prof').hidden=!pr.length||!st.sh&&st.m==='q';$('pb').innerHTML=pr.map(([n,v])=>`<div><span>${n}</span><i style="width:${Math.max(4,v/pr[0][1]*100)}%"></i></div>`).join('');$('more').hidden=st.m!=='q'||!!st.sh;
  $('put').hidden=!st.had.length;$('had').hidden=!!st.sh||st.had.includes(s[0])||f.length<2;shelf(true);if(focus)$('en').focus({preventScroll:true})}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;step(+b.dataset.k)};
 $('skip').onclick=()=>step(-1);
@@ -469,17 +470,41 @@ $('shelf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){st.
 $('mine').onclick=()=>{history.replaceState(null,'',URL0);st=own;st.scr='home';last='';draw(true);scrollTo({top:0})};
 const URL0=location.href.split('#')[0];
 const runners=()=>fresh().filter(r=>r[0][0]!==st.view).slice(0,st.m==='q'?2:4).map(r=>r[0]);
-// #match-q-<one character per answer>-<sefer>-<runners-up>; question 10 is personal, so it is never put in the link
-const code=()=>{const m=st.m==='q'?'q':'c',n=m==='q'?10:25;return['match',m,Array.from({length:n},(_,k)=>k!==10&&pick(k)?st.a[k]:'s').join(''),st.view,...runners().map(s=>s[0])].join('-')};
-function decode(x){const p=(x||'').replace(/^#/,'').split('-');if(p[0]!=='match'||!MODE[p[1]]||!/^[0-9s]{10,25}$/.test(p[2]||'')||!S.some(s=>s[0]===p[3]))return null;
- return{a:[...p[2]].map((c,k)=>c!=='s'&&Q[k]&&Q[k][1][+c]?+c:-1),i:99,had:[],view:p[3],m:p[1],scr:'app',sh:{v:p[3],n:p.slice(4,8).filter(x=>S.some(s=>s[0]===x))}}}
+// A shared link holds only the sefer: #sefer-leib. Runners-up and the topic mix are added only if the person ticks them.
+const mixCode=()=>{const p=profile(),m=p[0]?p[0][1]:1;return TOP.map((_,i)=>{const x=p.find(q=>q[0]===NAMES[i]);return x?Math.max(1,Math.round(x[1]/m*9)):0}).join('')};
+const code=()=>['sefer',st.view,...($('kr').checked?['also',...runners().map(s=>s[0])]:[]),...($('kp').checked&&st.m!=='q'?['mix',mixCode()]:[])].join('-');
+function decode(x){const p=(x||'').replace(/^#/,'').split('-'),ok=i=>S.some(s=>s[0]===i);let v,n=[],q='';
+ if(p[0]==='sefer'){v=p[1];const a=p.indexOf('also'),m=p.indexOf('mix');if(a>0)n=p.slice(a+1,m>a?m:undefined);if(m>0&&/^[0-9]{8}$/.test(p[m+1]||''))q=p[m+1]}
+ else if(p[0]==='match'){v=p[3];n=p.slice(4)}
+ if(!ok(v))return null;n=n.filter(ok).slice(0,4);
+ // links from the first version carried answers: drop them from the address straight away
+ if(p[0]==='match')try{history.replaceState(null,'','#sefer-'+v+(n.length?'-also-'+n.join('-'):''))}catch(e){}
+ return{a:[],i:99,had:[],view:v,m:'q',scr:'app',sh:{v,n,p:[...q].map((c,i)=>[NAMES[i],+c]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])}}}
 function openShared(){const d=decode(location.hash);if(!d)return false;if(!st.sh)own=st;st=d;last='';return true}
 addEventListener('hashchange',()=>{if(openShared()){if($('sd').open)$('sd').close();draw(true);scrollTo({top:0})}});
-function picture(){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=document.createElement('canvas');let g=c.getContext('2d');
+function picture(full){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=document.createElement('canvas');let g=c.getContext('2d');
  const serif='"Frank Ruhl Libre",Georgia,serif',sans='Assistant,system-ui,sans-serif';
  const lines=(t,w)=>{const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}if(l)o.push(l);return o};
+ const FIELD={hal:'Halacha',has:'Hashkafa',mus:'Mussar',chs:'Chassidus',tan:'Tanach',gem:'Gemara',tef:'Tefillah',his:'History'},FEEL={story:'Stories',short:'Short pieces',steps:'Step by step',fire:'Inspiring',talk:'A real conversation',fam:'Good for the table',mys:'Hidden meanings',arg:'Deep analysis',rat:'Clear reasoning',rules:'Practical'};
+ const tags=[...TOP.filter(t=>s[4][t]>=2).sort((a,b)=>s[4][b]-s[4][a]).slice(0,2).map(t=>FIELD[t]),...Object.keys(FEEL).filter(t=>s[4][t]>=2).sort((a,b)=>s[4][b]-s[4][a]).slice(0,2).map(t=>FEEL[t])];
+ const card=H2=>{const pt=H2>0,mid=W2/2;let y=84;if(pt){g.fillStyle='#5c1420';g.fillRect(0,0,W2,H2)}
+  const ctr=(t,font,col,lh,w=860)=>{g.font=font;g.direction='ltr';g.textAlign='center';g.textBaseline='alphabetic';for(const l of lines(t,w)){y+=lh;if(pt){g.fillStyle=col;g.fillText(l,mid,y)}}};
+  ctr('My next sefer',`700 44px ${serif}`,'#f3cf7a',40);y+=48;
+  const bw=330,bh=462,bx=mid-bw/2,by=y;if(pt){
+   ['#1f3a5f','#7a4a22','#20484a','#3d2b56','#9a3324','#56592a','#33363d','#6a2a52'].forEach((col,i)=>{const side=i<4?-1:1,k=i%4,hh=330+((i*53)%5)*18,x=side<0?bx-70-k*66-58:bx+bw+70+k*66;g.fillStyle=col;g.fillRect(x,by+bh-hh,58,hh);g.fillStyle='#e2bd6c';g.fillRect(x,by+bh-hh+18,58,5);g.fillRect(x,by+bh-24,58,5);g.fillStyle='#0003';g.fillRect(x+50,by+bh-hh,8,hh)});
+   g.fillStyle='#a8713f';g.fillRect(0,by+bh,W2,26);
+   g.save();g.translate(mid,by+bh/2-22);g.rotate(-.045);g.fillStyle='#0006';g.fillRect(-bw/2+16,-bh/2+18,bw,bh);g.fillStyle=CC[HUE[main(s)]];g.fillRect(-bw/2,-bh/2,bw,bh);g.fillStyle='#0003';g.fillRect(-bw/2,-bh/2,30,bh);g.strokeStyle='#e2bd6c';g.lineWidth=6;g.strokeRect(-bw/2+50,-bh/2+27,bw-77,bh-54);g.lineWidth=2.5;g.strokeRect(-bw/2+63,-bh/2+40,bw-103,bh-80);
+   const w=s[1].split(' ');let z=80;const f=()=>{g.font=`700 ${z}px ${serif}`;return Math.max(...w.map(x=>g.measureText(x).width),w.length*z*.95>330?999:0)};while(f()>204&&z>26)z--;g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';w.forEach((x,k)=>g.fillText(x,11,(k-(w.length-1)/2)*z*1.08));g.restore()}
+  y=by+bh+62;ctr(s[2],`700 76px ${serif}`,'#fff',76);y+=8;ctr(s[3],`400 32px ${sans}`,'#f3d6da',42);y+=22;
+  g.font=`700 29px ${sans}`;const tw=tags.map(t=>g.measureText(t).width+48),rows=[[]];let acc=0;tags.forEach((t,i)=>{if(acc+tw[i]>900){rows.push([]);acc=0}rows.at(-1).push(i);acc+=tw[i]+14});
+  for(const ro of rows){let x=mid-(ro.reduce((a,i)=>a+tw[i]+14,-14))/2;for(const i of ro){if(pt){g.strokeStyle='#f3cf7a';g.lineWidth=2.5;g.beginPath();g.roundRect(x,y,tw[i],54,27);g.stroke();g.fillStyle='#f3cf7a';g.textAlign='center';g.textBaseline='middle';g.fillText(tags[i],x+tw[i]/2,y+28)}x+=tw[i]+14}y+=68}
+  y+=6;ctr(s[7],`400 34px ${sans}`,'#fff',46,880);
+  if($('kp').checked&&st.m!=='q'){const pr=profile().slice(0,5);y+=34;for(const[n,v]of pr){y+=46;if(pt){g.font=`700 30px ${sans}`;g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';g.fillText(n,130,y);g.fillStyle='#f3cf7a';g.fillRect(320,y-23,Math.max(20,630*v/pr[0][1]),25)}}}
+  if($('kr').checked){y+=30;ctr('Also close: '+runners().map(n=>n[2]).join(', '),`700 31px ${sans}`,'#f3cf7a',43,880)}
+  y+=54;if(pt){g.fillStyle='#3b0c14';g.fillRect(0,y,W2,H2-y)}y+=22;ctr('Which one comes down for you?',`700 40px ${serif}`,'#fff',44);ctr(URL0.replace(/^https?:\/\/|\/$/g,''),`400 28px ${sans}`,'#f3d6da',42);return y+46};
  const run=H2=>{let y=P2;const paint=H2>0;if(paint){g.fillStyle='#5c1420';g.fillRect(0,0,W2,H2)}
   const text=(t,font,col,lh,x=P2,w=W2-2*P2)=>{g.font=font;g.textAlign='left';g.direction='ltr';g.textBaseline='alphabetic';for(const l of lines(t,w)){y+=lh;if(paint){g.fillStyle=col;g.fillText(l,x,y)}}};
+  if(!full)return card(H2);
   text('Find your next sefer',`700 34px ${sans}`,'#f3cf7a',34);y+=44;
   const top=y,bw=270,bh=378,b={s,c:CC[HUE[main(s)]]};
   if(paint){g.fillStyle='#3b0c14';g.fillRect(P2+14,top+16,bw,bh);g.fillStyle=b.c;g.fillRect(P2,top,bw,bh);g.fillStyle='#0003';g.fillRect(P2,top,24,bh);g.strokeStyle='#e2bd6c';g.lineWidth=5;g.strokeRect(P2+40,top+22,bw-62,bh-44);g.lineWidth=2;g.strokeRect(P2+51,top+33,bw-84,bh-66);
@@ -495,13 +520,14 @@ function picture(){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=document.cr
   return y+P2};
  c.width=W2;c.height=10;const H2=Math.ceil(run(0));c.height=H2;g=c.getContext('2d');run(H2);return c}
 let pcv=null;const say=t=>$('sm').textContent=t;
-const words=()=>{const s=S.find(s=>s[0]===st.view);return`My next sefer: ${s[2]} (${s[1]})\n${s[3]}\n\nStart with: ${s[8]}\n\nSee my result: ${URL0}#${code()}`};
+const words=()=>{const s=S.find(s=>s[0]===st.view);return`My next sefer: ${s[2]} (${s[1]})\n${s[7]}${$('kr').checked?'\nAlso close: '+runners().map(n=>n[2]).join(', '):''}\n\nWhich one comes down for you? ${URL0}#${code()}`};
+const remake=()=>{pcv=picture();$('pic').src=pcv.toDataURL('image/png');$('lk').value=URL0+'#'+code();const x=[$('kr').checked&&'your runners-up',$('kp').checked&&'your topic mix'].filter(Boolean);$('pv').firstElementChild.textContent=x.length?`Shared: the sefer, ${x.join(' and ')}.`:'Only the sefer is shared.'};
 const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch(e){say('Copying was blocked. Select the link and copy it yourself.');$('lk').select()}};
-$('share').onclick=()=>{pcv=picture();$('pic').src=pcv.toDataURL('image/png');$('lk').value=URL0+'#'+code();$('mn').hidden=st.m==='q'||!pick(10);say('');$('sd').showModal()};
+$('share').onclick=()=>{$('kr').checked=$('kp').checked=false;$('kpl').hidden=st.m==='q';remake();say('');$('sd').showModal()};$('kr').onchange=$('kp').onchange=()=>{remake();say('')};
 $('sdx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};$('lk').onfocus=()=>$('lk').select();
 $('cl').onclick=()=>put($('lk').value,'Link copied');$('ct').onclick=()=>put(words(),'Text copied');
 $('cp').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>pcv.toBlob(r,'image/png'))})]);say('Picture copied')}catch(e){say('Copying pictures is blocked here. Press and hold or right-click the picture instead.')}};
-$('sv').hidden=false;$('sv').onclick=()=>pcv.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='my-next-sefer.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);say('Picture saved')},'image/png');
+const save=(c,n)=>c.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);say('Picture saved')},'image/png');$('sv').hidden=$('fl').hidden=false;$('sv').onclick=()=>save(pcv,'my-next-sefer.png');$('fl').onclick=()=>save(picture(true),'my-full-result.png');
 if(navigator.canShare){const file=b=>new File([b],'my-next-sefer.png',{type:'image/png'});if(navigator.canShare({files:[file(new Blob(['x'],{type:'image/png'}))]})){$('ss').hidden=false;$('ss').onclick=()=>pcv.toBlob(async b=>{try{await navigator.share({files:[file(b)],text:words()})}catch(e){if(e.name!=='AbortError')say('Sharing didn’t work. Copy the link instead.')}},'image/png')}}
 // Landing page: every sefer is a small 3D book that springs toward a scroll-driven layout.
 const cv=$('cv'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
