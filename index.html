@@ -540,9 +540,12 @@ function book(x,y,r,a,k,b){const co=Math.cos(a),si=Math.sin(a),cw=BW*Math.abs(co
  if(cw>.5){if(co>0)cx.drawImage(b.cover,cxx,-BH/2,cw,BH);else{cx.fillStyle=b.c;cx.fillRect(cxx,-BH/2,cw,BH)}cx.fillStyle=`rgba(0,0,0,${.32*(1-Math.abs(co))})`;cx.fillRect(cxx,-BH/2,cw,BH)}
  if(sw>.5){if(si>0)cx.drawImage(b.spine,sx,-BH/2,sw,BH);else{cx.fillStyle='#f1e2c4';cx.fillRect(sx,-BH/2,sw,BH);cx.fillStyle=b.c;cx.fillRect(sx,-BH/2,sw,4);cx.fillRect(sx,BH/2-4,sw,4)}}
  cx.restore()}
+// the sefer whose cover or spine is under the point, topmost first
+function pickAt(p,pad=6){let best=null,bd=1e9;for(const b of B){const dx=p.x-b.x,dy=p.y-b.y,c=Math.cos(-b.r),s=Math.sin(-b.r),x=dx*c-dy*s,y=dx*s+dy*c,w=(BW*Math.abs(Math.cos(b.a))+TH*Math.abs(Math.sin(b.a)))*b.k/2+pad,hh=BH*b.k/2+pad;if(Math.abs(x)<=w&&Math.abs(y)<=hh){const d=Math.hypot(x,y)-(b.z||0)*40;if(d<bd){bd=d;best=b}}}return best}
 function frame(now){raf=0;if(st.scr!=='home'||document.hidden)return;const t=calm.matches?0:now/1000,go=where();prev=pos;pos=calm.matches?go:mix(pos,go,.14);const push=(pos-prev)*60;
  if(!calm.matches&&now-starT>2600){starT=now;star=(star+37)%B.length}
  const k0=Math.min(3,Math.floor(pos)),fr=pos-k0;cx.clearRect(0,0,W,H);
+ const hot=ptr&&!calm.matches?pickAt(ptr):null;
  const near=k=>Math.max(0,1-Math.abs(pos-k)*2.4),out=[];
  if(near(3)){const k=small?.55:.78,rows=Math.ceil(B.length/Math.floor(W*.94/(TH*k+1.5))),per=Math.ceil(B.length/rows);cx.globalAlpha=near(3);cx.fillStyle='#a8713f';for(let q=0;q<rows;q++)cx.fillRect(W*.02,H-18-q*(BH*k+14),W*.96,8);cx.globalAlpha=1}
  for(const b of B){const f=ease(Math.min(1,Math.max(0,fr*1.5-rnd(b.i,8)*.5))),p=L[k0](b,t),q=L[k0+1](b,t);
@@ -551,7 +554,7 @@ function frame(now){raf=0;if(st.scr!=='home'||document.hidden)return;const t=cal
   if(!b.ready||calm.matches){b.x=tx;b.y=calm.matches?ty:ty-H*(1+rnd(b.i,7));b.k=tk;b.ready=true}
   if(pos>3.9&&Math.abs(tx-b.x)>W*.7){b.x=tx;b.y=ty}
   b.vx+=(tx-b.x)*.02;b.vy+=(ty-b.y)*.02;
-  if(ptr){const dx=b.x-ptr.x,dy=b.y-ptr.y,d=Math.hypot(dx,dy)||1,rr=small?70:120;if(d<rr){const g=(1-d/rr)*2.2;b.vx+=dx/d*g;b.vy+=dy/d*g}}
+  const held=b===hot&&Math.abs(push)<.05;if(held){b.vx=b.vy=0;tk*=1.18}
   b.vx*=.84;b.vy*=.84;if(!calm.matches){b.x+=b.vx;b.y+=b.vy}
   b.spin*=.965;b.sa=(b.sa||0)+b.spin;if(Math.abs(b.spin)<.02){const m=Math.round(b.sa/(Math.PI*2))*Math.PI*2;b.sa=mix(b.sa,m,.12)}
   b.k=mix(b.k,tk,.12);b.r=mix(p[2],q[2],f)+b.vx*.012+push*.02*(rnd(b.i,4)-.5);b.a=ta+b.sa;b.z=mix(p[5]||0,q[5]||0,f)+(Math.abs(b.spin)>.05?20:0)+(b.k>1?10:0);out.push(b)}
@@ -561,10 +564,10 @@ function frame(now){raf=0;if(st.scr!=='home'||document.hidden)return;const t=cal
 const wake=()=>{if(!raf&&st.scr==='home')raf=requestAnimationFrame(frame)};
 new ResizeObserver(()=>{size();wake()}).observe($('stage'));document.addEventListener('visibilitychange',wake);
 const at=e=>{const q=cv.getBoundingClientRect();return{x:e.clientX-q.left,y:e.clientY-q.top}};
-$('home').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ptr=at(e)});$('home').addEventListener('pointerleave',()=>ptr=null);
+$('home').addEventListener('pointermove',e=>{ptr=e.pointerType==='mouse'&&e.target===cv?at(e):null});$('home').addEventListener('pointerleave',()=>ptr=null);
 let tipT=0;
-cv.addEventListener('click',e=>{const p=at(e);let best=null,bd=1e9;for(const b of B){const d=Math.hypot(b.x-p.x,b.y-p.y)-(b.z>=9?60:0);if(d<bd){bd=d;best=b}}if(!best||bd>90)return;
- if(!calm.matches){best.spin=.5;best.vy-=14;for(const b of B){const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy)||1;if(b!==best&&d<220){b.vx+=dx/d*(1-d/220)*26;b.vy+=dy/d*(1-d/220)*26}}}
+cv.addEventListener('click',e=>{const p=at(e),best=pickAt(p,16);if(!best)return;
+ if(!calm.matches){best.spin=.5}
  const tp=$('tip');tp.textContent='';const n=document.createElement('b');n.textContent=best.s[2];tp.append(n,' · '+NAMES[best.top]);tp.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>tp.classList.remove('on'),2600)});
 paint();size();
 if(document.fonts)Promise.all([document.fonts.load('700 20px "Frank Ruhl Libre"','אבג'),document.fonts.load('700 16px Assistant')]).then(paint,()=>{});
