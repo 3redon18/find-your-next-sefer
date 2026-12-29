@@ -9,4 +9,4 @@ A quiz that matches you to a sefer to learn next, out of more than 200.
 
 Live at https://3redon18.github.io/find-your-next-sefer/
 
-It's one page, `index.html`, with no build step. Answers stay in the visitor's browser. A shared link holds only the sefer, plus runners-up or a topic mix if the person chooses to add them.
+The quiz is one page, `index.html`, with no build step. Each folder in `s/` is a small page for one sefer: it holds the art that messaging apps show for a shared link, then forwards to the quiz. Answers stay in the visitor's browser. A shared link holds only the sefer, plus runners-up or a topic mix if the person chooses to add them.

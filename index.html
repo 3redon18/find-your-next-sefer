@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Find your next sefer</title>
 <meta name="description" content="Answer 10 or 25 quick questions and get matched to your next sefer, out of more than 200.">
 <link rel="canonical" href="https://3redon18.github.io/find-your-next-sefer/">
-<meta property="og:type" content="website"><meta property="og:title" content="Find your next sefer"><meta property="og:description" content="Answer 10 or 25 quick questions and get matched to your next sefer, out of more than 200."><meta property="og:url" content="https://3redon18.github.io/find-your-next-sefer/"><meta property="og:image" content="https://3redon18.github.io/find-your-next-sefer/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Find your next sefer"><meta property="og:description" content="Answer 10 or 25 quick questions and get matched to your next sefer, out of more than 200."><meta property="og:url" content="https://3redon18.github.io/find-your-next-sefer/"><meta property="og:image" content="https://3redon18.github.io/find-your-next-sefer/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5c1420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='2' fill='%235c1420'/%3E%3Crect x='9' y='6' width='15' height='20' fill='none' stroke='%23f3cf7a' stroke-width='2'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -467,12 +467,14 @@ $('home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b
 $('had').onclick=()=>{st.had.push(st.view);st.view=null;draw(true);scrollTo({top:0})};
 $('next').onclick=e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.id;draw(true);scrollTo({top:0})}};
 $('shelf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){st.view=b.id.slice(2);draw(false)}};
-$('mine').onclick=()=>{history.replaceState(null,'',URL0);st=own;st.scr='home';last='';draw(true);scrollTo({top:0})};
-const URL0=location.href.split('#')[0];
+$('mine').onclick=()=>{history.replaceState(null,'',location.pathname);st=own;st.scr='home';last='';draw(true);scrollTo({top:0})};
+const URL0='https://3redon18.github.io/find-your-next-sefer/';
+// every sefer has its own small page at s/<slug>/ so that a sent link shows that sefer's art
+const slug=s=>s[2].normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/&/g,'and').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const runners=()=>fresh().filter(r=>r[0][0]!==st.view).slice(0,st.m==='q'?2:4).map(r=>r[0]);
-// A shared link holds only the sefer: #sefer-leib. Runners-up and the topic mix are added only if the person ticks them.
+// A shared link holds only the sefer; its small page forwards to #sefer-leib. Runners-up and the topic mix are added only if the person ticks them.
 const mixCode=()=>{const p=profile(),m=p[0]?p[0][1]:1;return TOP.map((_,i)=>{const x=p.find(q=>q[0]===NAMES[i]);return x?Math.max(1,Math.round(x[1]/m*9)):0}).join('')};
-const code=()=>['sefer',st.view,...($('kr').checked?['also',...runners().map(s=>s[0])]:[]),...($('kp').checked&&st.m!=='q'?['mix',mixCode()]:[])].join('-');
+const link=()=>{const x=[...($('kr').checked?['also',...runners().map(s=>s[0])]:[]),...($('kp').checked&&st.m!=='q'?['mix',mixCode()]:[])].join('-');return URL0+'s/'+slug(S.find(s=>s[0]===st.view))+'/'+(x?'#'+x:'')};
 function decode(x){const p=(x||'').replace(/^#/,'').split('-'),ok=i=>S.some(s=>s[0]===i);let v,n=[],q='';
  if(p[0]==='sefer'){v=p[1];const a=p.indexOf('also'),m=p.indexOf('mix');if(a>0)n=p.slice(a+1,m>a?m:undefined);if(m>0&&/^[0-9]{8}$/.test(p[m+1]||''))q=p[m+1]}
  else if(p[0]==='match'){v=p[3];n=p.slice(4)}
@@ -482,6 +484,43 @@ function decode(x){const p=(x||'').replace(/^#/,'').split('-'),ok=i=>S.some(s=>s
  return{a:[],i:99,had:[],view:v,m:'q',scr:'app',sh:{v,n,p:[...q].map((c,i)=>[NAMES[i],+c]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])}}}
 function openShared(){const d=decode(location.hash);if(!d)return false;if(!st.sh)own=st;st=d;last='';return true}
 addEventListener('hashchange',()=>{if(openShared()){if($('sd').open)$('sd').close();draw(true);scrollTo({top:0})}});
+// ---- Art for shared pictures and link previews ----
+const SERIF='"Frank Ruhl Libre",Georgia,serif',SANS='Assistant,system-ui,sans-serif';
+function cover(g,s,x,y,bw,bh,rot){const u=bw/330;g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='#0006';g.fillRect(-bw/2+16*u,-bh/2+18*u,bw,bh);
+ g.fillStyle='#f1e2c4';g.fillRect(-bw/2+10*u,-bh/2+7*u,bw+5*u,bh-1*u);g.fillStyle=CC[HUE[main(s)]];g.fillRect(-bw/2,-bh/2,bw,bh);
+ const l=g.createLinearGradient(-bw/2,-bh/2,bw/2,bh/2);l.addColorStop(0,'#ffffff2e');l.addColorStop(.5,'#ffffff00');l.addColorStop(1,'#00000038');g.fillStyle=l;g.fillRect(-bw/2,-bh/2,bw,bh);
+ g.fillStyle='#0003';g.fillRect(-bw/2,-bh/2,30*u,bh);g.strokeStyle='#e2bd6c';g.lineWidth=6*u;g.strokeRect(-bw/2+50*u,-bh/2+27*u,bw-77*u,bh-54*u);g.lineWidth=2.5*u;g.strokeRect(-bw/2+63*u,-bh/2+40*u,bw-103*u,bh-80*u);
+ g.fillStyle='#e2bd6c';for(const[a,b]of[[63,40],[-40,40],[63,-40],[-40,-40]]){g.save();g.translate((a>0?-bw/2:bw/2)+a*u,(b>0?-bh/2:bh/2)+b*u);g.rotate(Math.PI/4);g.fillRect(-7*u,-7*u,14*u,14*u);g.restore()}
+ const w=s[1].split(' ');let z=80;const f=()=>{g.font=`700 ${z*u}px ${SERIF}`;return Math.max(...w.map(t=>g.measureText(t).width/u),w.length*z*.95>330?999:0)};while(f()>200&&z>24)z--;
+ g.direction=/[א-ת]/.test(s[1])?'rtl':'ltr';g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';w.forEach((t,k)=>g.fillText(t,11*u,(k-(w.length-1)/2)*z*1.08*u));g.restore()}
+// an arched window at dusk: moon, stars, and a hillside of stone houses
+function windowScene(g,cx,top,w,hh){const x=cx-w/2,arch=()=>{g.beginPath();g.moveTo(x,top+hh);g.lineTo(x,top+w/2);g.arc(cx,top+w/2,w/2,Math.PI,0);g.lineTo(x+w,top+hh);g.closePath()};
+ g.save();arch();g.lineWidth=34;g.strokeStyle='#d9b98a';g.stroke();g.lineWidth=20;g.strokeStyle='#b98f5d';g.stroke();arch();g.clip();
+ const sky=g.createLinearGradient(0,top,0,top+hh);sky.addColorStop(0,'#16245a');sky.addColorStop(.45,'#4b4f96');sky.addColorStop(.72,'#c9748a');sky.addColorStop(.9,'#f6b374');g.fillStyle=sky;g.fillRect(x,top,w,hh);
+ for(let i=0;i<46;i++){const a=rnd(i,21),b=rnd(i,22);g.fillStyle=`rgba(255,244,214,${.35+rnd(i,23)*.6})`;g.beginPath();g.arc(x+a*w,top+b*hh*.5,1+rnd(i,24)*2,0,7);g.fill()}
+ const mx=x+w*.77,my=top+w*.3,mr=w*.075,gl=g.createRadialGradient(mx,my,mr*.5,mx,my,mr*4);gl.addColorStop(0,'#fff3c866');gl.addColorStop(1,'#fff3c800');g.fillStyle=gl;g.fillRect(x,top,w,hh);g.fillStyle='#fff3cf';g.beginPath();g.arc(mx,my,mr,0,7);g.fill();g.fillStyle='#e9d9a8';for(const[a,b,c]of[[-.3,-.2,.2],[.25,.3,.26],[.3,-.35,.13]]){g.beginPath();g.arc(mx+a*mr,my+b*mr,c*mr,0,7);g.fill()}
+ const base=top+hh;g.fillStyle='#8b5a86';g.beginPath();g.moveTo(x,base);g.lineTo(x,base-hh*.27);g.bezierCurveTo(x+w*.25,base-hh*.4,x+w*.45,base-hh*.22,x+w*.65,base-hh*.3);g.quadraticCurveTo(x+w*.85,base-hh*.37,x+w,base-hh*.27);g.lineTo(x+w,base);g.fill();
+ for(let L=0;L<2;L++){let p=x-10,i=L*20;while(p<x+w){const bw=w*(.08+rnd(i,31)*.07),bh=hh*((L?.09:.17)+rnd(i,32)*.09),by=base-bh;g.fillStyle=L?'#33254f':'#5a3f70';g.fillRect(p,by,bw+1,bh);
+   if(rnd(i,33)>.55){g.beginPath();g.arc(p+bw/2,by,bw*.36,Math.PI,0);g.fill()}
+   g.fillStyle='#ffd67d';for(let k=0;k<2;k++)if(rnd(i,34+k)>.35){const ww=bw*.17,wx=p+bw*(.2+k*.42),wy=by+bh*.28;g.fillRect(wx,wy,ww,ww*1.3);g.beginPath();g.arc(wx+ww/2,wy,ww/2,Math.PI,0);g.fill()}p+=bw;i++}}
+ g.fillStyle='#b98f5d';g.fillRect(cx-4,top,8,hh);g.fillRect(x,top+w/2-4,w,8);g.restore()}
+function row(g,xs,base,seed){for(const[i,x]of xs.entries()){const c=Object.values(CC)[(i*3+seed)%8],w=46+rnd(i,seed+40)*16,hh=210+rnd(i,seed+41)*90;g.fillStyle=c;g.fillRect(x,base-hh,w,hh);g.fillStyle='#ffffff26';g.fillRect(x,base-hh,5,hh);g.fillStyle='#0004';g.fillRect(x+w-8,base-hh,8,hh);g.fillStyle='#e2bd6c';for(const y of[16,26,hh*.32,hh-22])g.fillRect(x,base-hh+y,w,4)}}
+function candle(g,x,base,k=1){g.save();g.translate(x,base);g.scale(k,k);const gl=g.createRadialGradient(0,-150,4,0,-150,190);gl.addColorStop(0,'#ffcf6e99');gl.addColorStop(.4,'#ffb84a33');gl.addColorStop(1,'#ffb84a00');g.fillStyle=gl;g.fillRect(-190,-340,380,340);
+ g.fillStyle='#d9a441';g.fillRect(-34,-12,68,12);g.fillRect(-7,-42,14,32);g.fillRect(-20,-50,40,10);g.fillStyle='#a87a26';g.fillRect(14,-12,20,12);g.fillStyle='#fbf1dc';g.fillRect(-11,-122,22,73);g.fillStyle='#dccdab';g.fillRect(4,-122,7,73);g.fillStyle='#4a2c1a';g.fillRect(-1.5,-132,3,11);
+ g.fillStyle='#ff9d2e';g.beginPath();g.moveTo(0,-178);g.bezierCurveTo(20,-150,14,-128,0,-128);g.bezierCurveTo(-14,-128,-20,-150,0,-178);g.fill();g.fillStyle='#fff0b0';g.beginPath();g.moveTo(0,-158);g.bezierCurveTo(9,-144,7,-131,0,-131);g.bezierCurveTo(-7,-131,-9,-144,0,-158);g.fill();g.restore()}
+function shelfBoard(g,y,W2,h2=26){g.fillStyle='#a8713f';g.fillRect(0,y,W2,h2);g.fillStyle='#cf965c';g.fillRect(0,y,W2,5);g.fillStyle='#7d4f28';g.fillRect(0,y+h2-7,W2,7)}
+// 1200x630 picture for link previews; with no sefer it is the one for the quiz itself
+function wide(s){const c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d'),bg=g.createRadialGradient(330,300,60,330,300,900);bg.addColorStop(0,'#7c2132');bg.addColorStop(1,'#430d18');g.fillStyle=bg;g.fillRect(0,0,1200,630);
+ const fit=(t,max,z,w,font)=>{let o;for(;;z-=2){g.font=`700 ${z}px ${font}`;o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}o.push(l);if(o.length<=max&&o.every(q=>g.measureText(q).width<=w)||z<30)return[o,z]}};
+ const base=530,by=i=>S.find(q=>q[0]===i);windowScene(g,330,52,s?410:470,base-52);shelfBoard(g,base,1200);g.fillStyle='#2c0710';g.fillRect(0,base+26,1200,630-base-26);
+ if(s){row(g,[24,80],base,1);row(g,[506],base,5);candle(g,590,base,.9);cover(g,s,322,base-172,236,330,-.045)}
+ else{row(g,[14,70],base,1);candle(g,596,base,.9);for(const[i,x,y,w,a]of[['td',150,176,112,-.34],['kz',300,128,124,.16],['ra',470,190,118,.3],['ta',214,350,136,.12],['ms',446,392,128,-.2],['my',330,300,176,-.06]])cover(g,by(i),x,y,w,w*1.4,a)}
+ for(let i=0;i<34;i++){g.fillStyle=`rgba(255,220,140,${.2+rnd(i,51)*.55})`;g.beginPath();g.arc(120+rnd(i,52)*470,60+rnd(i,53)*440,1+rnd(i,54)*2.6,0,7);g.fill()}
+ g.direction='ltr';g.textAlign='left';g.textBaseline='alphabetic';const X=672,[ls,z]=s?fit(s[2],3,78,480,SERIF):fit('Find your next sefer',2,92,480,SERIF),lh=z*1.06;g.font=`400 30px ${SANS}`;const sub=s?s[3]:`A few questions, ${S.length} sefarim, and one comes down for you.`,sl=[];let l='';for(const x of sub.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>470){sl.push(l);l=x}else l=n}sl.push(l);
+ let y=(base-(s?64:0)-ls.length*lh-24-sl.length*40)/2+(s?0:-6);if(s){g.fillStyle='#f3cf7a';g.font=`700 38px ${SERIF}`;g.fillText('My next sefer',X,y+30);y+=58}
+ g.fillStyle='#fff';g.font=`700 ${z}px ${SERIF}`;for(const t of ls){y+=lh;g.fillText(t,X,y-z*.14)}y+=20;g.fillStyle='#f6dfe2';g.font=`400 30px ${SANS}`;for(const t of sl){y+=40;g.fillText(t,X,y)}
+ g.fillStyle='#f3cf7a';g.font=`700 32px ${SERIF}`;g.textBaseline='middle';g.fillText(s?'Which one comes down for you?':'Take the quiz',X,base+64);g.fillStyle='#d9b3b9';g.font=`400 25px ${SANS}`;g.fillText('3redon18.github.io/find-your-next-sefer',40,base+64);return c}
+window.__quiz.wide=wide;window.__quiz.slug=slug;
 function picture(full){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=document.createElement('canvas');let g=c.getContext('2d');
  const serif='"Frank Ruhl Libre",Georgia,serif',sans='Assistant,system-ui,sans-serif';
  const lines=(t,w)=>{const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}if(l)o.push(l);return o};
@@ -489,12 +528,12 @@ function picture(full){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=documen
  const tags=[...TOP.filter(t=>s[4][t]>=2).sort((a,b)=>s[4][b]-s[4][a]).slice(0,2).map(t=>FIELD[t]),...Object.keys(FEEL).filter(t=>s[4][t]>=2).sort((a,b)=>s[4][b]-s[4][a]).slice(0,2).map(t=>FEEL[t])];
  const card=H2=>{const pt=H2>0,mid=W2/2;let y=84;if(pt){g.fillStyle='#5c1420';g.fillRect(0,0,W2,H2)}
   const ctr=(t,font,col,lh,w=860)=>{g.font=font;g.direction='ltr';g.textAlign='center';g.textBaseline='alphabetic';for(const l of lines(t,w)){y+=lh;if(pt){g.fillStyle=col;g.fillText(l,mid,y)}}};
-  ctr('My next sefer',`700 44px ${serif}`,'#f3cf7a',40);y+=48;
-  const bw=330,bh=462,bx=mid-bw/2,by=y;if(pt){
-   ['#1f3a5f','#7a4a22','#20484a','#3d2b56','#9a3324','#56592a','#33363d','#6a2a52'].forEach((col,i)=>{const side=i<4?-1:1,k=i%4,hh=330+((i*53)%5)*18,x=side<0?bx-70-k*66-58:bx+bw+70+k*66;g.fillStyle=col;g.fillRect(x,by+bh-hh,58,hh);g.fillStyle='#e2bd6c';g.fillRect(x,by+bh-hh+18,58,5);g.fillRect(x,by+bh-24,58,5);g.fillStyle='#0003';g.fillRect(x+50,by+bh-hh,8,hh)});
-   g.fillStyle='#a8713f';g.fillRect(0,by+bh,W2,26);
-   g.save();g.translate(mid,by+bh/2-22);g.rotate(-.045);g.fillStyle='#0006';g.fillRect(-bw/2+16,-bh/2+18,bw,bh);g.fillStyle=CC[HUE[main(s)]];g.fillRect(-bw/2,-bh/2,bw,bh);g.fillStyle='#0003';g.fillRect(-bw/2,-bh/2,30,bh);g.strokeStyle='#e2bd6c';g.lineWidth=6;g.strokeRect(-bw/2+50,-bh/2+27,bw-77,bh-54);g.lineWidth=2.5;g.strokeRect(-bw/2+63,-bh/2+40,bw-103,bh-80);
-   const w=s[1].split(' ');let z=80;const f=()=>{g.font=`700 ${z}px ${serif}`;return Math.max(...w.map(x=>g.measureText(x).width),w.length*z*.95>330?999:0)};while(f()>204&&z>26)z--;g.fillStyle='#f7e3b0';g.textAlign='center';g.textBaseline='middle';w.forEach((x,k)=>g.fillText(x,11,(k-(w.length-1)/2)*z*1.08));g.restore()}
+  y+=100;
+  const bw=330,bh=462,by=y;if(pt){
+   const bg=g.createRadialGradient(mid,by+200,60,mid,by+200,900);bg.addColorStop(0,'#7c2132');bg.addColorStop(1,'#5c1420');g.fillStyle=bg;g.fillRect(0,0,W2,by+bh);
+   windowScene(g,mid,by-14,600,bh+14);row(g,[18,76,134,192],by+bh,1);row(g,[836,892,952],by+bh,5);candle(g,770,by+bh,1.05);shelfBoard(g,by+bh,W2);cover(g,s,mid,by+bh/2-14,bw,bh,-.045);
+   for(let i=0;i<30;i++){g.fillStyle=`rgba(255,220,140,${.2+rnd(i,51)*.55})`;g.beginPath();g.arc(240+rnd(i,52)*600,by+rnd(i,53)*bh,1.5+rnd(i,54)*3,0,7);g.fill()}
+   g.fillStyle='#f3cf7a';g.font=`700 44px ${serif}`;g.textAlign='center';g.textBaseline='alphabetic';g.direction='ltr';g.fillText('My next sefer',mid,124)}
   y=by+bh+62;ctr(s[2],`700 76px ${serif}`,'#fff',76);y+=8;ctr(s[3],`400 32px ${sans}`,'#f3d6da',42);y+=22;
   g.font=`700 29px ${sans}`;const tw=tags.map(t=>g.measureText(t).width+48),rows=[[]];let acc=0;tags.forEach((t,i)=>{if(acc+tw[i]>900){rows.push([]);acc=0}rows.at(-1).push(i);acc+=tw[i]+14});
   for(const ro of rows){let x=mid-(ro.reduce((a,i)=>a+tw[i]+14,-14))/2;for(const i of ro){if(pt){g.strokeStyle='#f3cf7a';g.lineWidth=2.5;g.beginPath();g.roundRect(x,y,tw[i],54,27);g.stroke();g.fillStyle='#f3cf7a';g.textAlign='center';g.textBaseline='middle';g.fillText(tags[i],x+tw[i]/2,y+28)}x+=tw[i]+14}y+=68}
@@ -520,8 +559,8 @@ function picture(full){const s=S.find(s=>s[0]===st.view),W2=1080,P2=72,c=documen
   return y+P2};
  c.width=W2;c.height=10;const H2=Math.ceil(run(0));c.height=H2;g=c.getContext('2d');run(H2);return c}
 let pcv=null;const say=t=>$('sm').textContent=t;
-const words=()=>{const s=S.find(s=>s[0]===st.view);return`My next sefer: ${s[2]} (${s[1]})\n${s[7]}${$('kr').checked?'\nAlso close: '+runners().map(n=>n[2]).join(', '):''}\n\nWhich one comes down for you? ${URL0}#${code()}`};
-const remake=()=>{pcv=picture();$('pic').src=pcv.toDataURL('image/png');$('lk').value=URL0+'#'+code();const x=[$('kr').checked&&'your runners-up',$('kp').checked&&'your topic mix'].filter(Boolean);$('pv').firstElementChild.textContent=x.length?`Shared: the sefer, ${x.join(' and ')}.`:'Only the sefer is shared.'};
+const words=()=>{const s=S.find(s=>s[0]===st.view);return`My next sefer: ${s[2]} (${s[1]})\n${s[7]}${$('kr').checked?'\nAlso close: '+runners().map(n=>n[2]).join(', '):''}\n\nWhich one comes down for you? ${link()}`};
+const remake=()=>{pcv=picture();$('pic').src=pcv.toDataURL('image/png');$('lk').value=link();const x=[$('kr').checked&&'your runners-up',$('kp').checked&&'your topic mix'].filter(Boolean);$('pv').firstElementChild.textContent=x.length?`Shared: the sefer, ${x.join(' and ')}.`:'Only the sefer is shared.'};
 const put=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch(e){say('Copying was blocked. Select the link and copy it yourself.');$('lk').select()}};
 $('share').onclick=()=>{$('kr').checked=$('kp').checked=false;$('kpl').hidden=st.m==='q';remake();say('');$('sd').showModal()};$('kr').onchange=$('kp').onchange=()=>{remake();say('')};
 $('sdx').onclick=()=>$('sd').close();$('sd').onclick=e=>{if(e.target===$('sd'))$('sd').close()};$('lk').onfocus=()=>$('lk').select();
