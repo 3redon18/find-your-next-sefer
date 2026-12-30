@@ -101,6 +101,8 @@ h2{font-size:clamp(26px,4vw,36px);margin:6px 0 18px;outline:0}
 #opts button{text-align:start;min-height:64px;padding:12px 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
 #opts button:hover{border-color:var(--soft)}#opts button[aria-pressed=true]{border-color:var(--act);background:var(--tint)}
 @media(max-width:600px){#opts{grid-template-columns:minmax(0,1fr)}#opts button{min-height:54px}}
+#mh{margin:-10px 0 14px;color:var(--soft)}#opts.m button{display:flex;align-items:center;gap:14px}#opts.m button::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--soft);border-radius:5px}#opts.m button[aria-pressed=true]::before{border-color:#a32a40;background:#a32a40 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/20px}#opts button:disabled{opacity:.45;cursor:default}
+#nx{position:sticky;bottom:0;padding:14px 0;background:var(--bg)}#next1{min-height:52px;width:100%;max-width:320px;border:0;border-radius:8px;background:var(--act);color:var(--bg);font-weight:700;font-size:18px}#next1:disabled{opacity:.4;cursor:default}@media(max-width:600px){#next1{max-width:none}}
 #res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px}
 @media(max-width:760px){#res{grid-template-columns:minmax(0,1fr)}}
 #he{font:700 clamp(40px,8vw,64px)/1.05 "Frank Ruhl Libre",serif;color:var(--act);text-align:start}
@@ -121,7 +123,7 @@ aside h3:first-child{margin-top:0!important}
 .note{font-size:15px;color:var(--soft)}
 </style>
 <main>
-<section id="quiz"><div id="bar"></div><div class="meta"><span id="n"></span><span><button class="txt" id="back">Back</button> <button class="txt" id="skip">Skip</button></span></div><h2 id="q" tabindex="-1"></h2><div id="opts"></div></section>
+<section id="quiz"><div id="bar"></div><div class="meta"><span id="n"></span><span><button class="txt" id="back">Back</button> <button class="txt" id="skip">Skip</button></span></div><h2 id="q" tabindex="-1"></h2><p id="mh" hidden>Pick up to 3</p><div id="opts"></div><div id="nx" hidden><button id="next1">Next</button></div></section>
 <section id="shb" hidden><p><b>Someone shared their next sefer with you.</b> Want to see which one comes down for you?</p><button id="mine">Find my own match</button></section>
 <section id="res" hidden><div>
 <div id="he" lang="he"></div><h2 id="en" tabindex="-1"></h2><p id="by"></p>
@@ -393,7 +395,13 @@ st.scr='home';
 const path=()=>MODE[st.m];
 let own=st;
 const TOP=['hal','has','mus','chs','tan','gem','tef','his'];
-const pick=k=>{const v=st.a[k];return Q[k][1][v]||null};
+// questions where up to three answers can be true at once; an answer is then a list
+const MULTI=new Set([0,4,5,6,8,10,12,15,17,19,24]),MAX=3,AVOID=new Set([6,12,24]);
+const picked=k=>[].concat(st.a[k]??[]).filter(v=>Q[k][1][v]);
+const alone=o=>!Object.keys(o[1]).length;
+function pick(k){const l=picked(k);if(!l.length)return null;if(l.length===1)return Q[k][1][l[0]];
+ // several answers share the weight of the question, so picking more never counts for more; things to avoid all count in full
+ const w={},f=AVOID.has(k)?1:1/Math.sqrt(l.length);for(const v of l)for(const t in Q[k][1][v][1])w[t]=(w[t]||0)+Q[k][1][v][1][t]*f;return[l.map(v=>Q[k][1][v][0]).join('; '),w]}
 const N=()=>Q.filter((_,k)=>pick(k)).length;
 const part=(s,o)=>{let v=0;for(const t in o[1]){if(s[4][t])v+=o[1][t]*s[4][t]*(E[t]||1)}
  v/=Math.sqrt(Object.values(s[4]).reduce((a,b)=>a+b*b,0));
@@ -433,7 +441,8 @@ function draw(focus){keep();const home=st.scr==='home';if(st.sh&&home){st=own;st
  if(!done){const id=P[st.i],q=Q[id],part=PARTS.findIndex(p=>p[1].includes(id));
   $('n').textContent=(st.m==='c'?PARTS[part][0]+' · ':'')+`Question ${st.i+1} of ${P.length}`;$('back').style.visibility=st.i?'visible':'hidden';$('q').textContent=q[0];
   $('bar').style.gap=P.length>12?'2px':'5px';$('bar').innerHTML=P.map((x,k)=>`<i class="${k<=st.i?'d':''}"${st.m==='c'&&k%5===4&&k<24?' style="margin-inline-end:6px"':''}></i>`).join('');
-  $('opts').innerHTML=q[1].map((o,k)=>`<button data-k="${k}" aria-pressed="${st.a[id]===k}">${o[0]}</button>`).join('');const left=shelf(false),pr=profile();
+  const multi=MULTI.has(id),sel=picked(id);
+  $('opts').innerHTML=q[1].map((o,k)=>`<button data-k="${k}" aria-pressed="${sel.includes(k)}"${multi&&sel.length>=MAX&&!sel.includes(k)&&!alone(o)?' disabled':''}>${o[0]}</button>`).join('');$('opts').className=multi?'m':'';$('mh').hidden=$('nx').hidden=!multi;$('next1').disabled=!sel.length;$('next1').textContent=st.i===P.length-1?'See my match':'Next';const left=shelf(false),pr=profile();
   $('sub').textContent=N()?`${left} sefarim still on the shelf.`+(st.m!=='q'&&N()>4&&pr[1]?` You’re leaning toward ${pr[0][0]} and ${pr[1][0]}.`:''):`${P.length} questions, ${left} sefarim. The shelf narrows as you answer.`;if(focus)$('q').focus({preventScroll:true});return}
  const f=fresh();if(!st.view||!S.some(s=>s[0]===st.view))st.view=(f[0]||rank()[0])[0][0];
  const s=S.find(s=>s[0]===st.view),top=st.sh?st.view===st.sh.v:f[0]&&f[0][0]===s,min=(pick(3)||[])[3]||15;keep();
@@ -449,8 +458,10 @@ function draw(focus){keep();const home=st.scr==='home';if(st.sh&&home){st=own;st
  $('next').innerHTML=nx.map(([x])=>`<button data-id="${x[0]}"><b>${x[2]}</b>${x[7].split(/[.:] /)[0].replace(/\.$/,'')}.</button>`).join('');
  const pr=st.sh?(top?st.sh.p:[]):profile();$('prof').hidden=!pr.length||!st.sh&&st.m==='q';$('pb').innerHTML=pr.map(([n,v])=>`<div><span>${n}</span><i style="width:${Math.max(4,v/pr[0][1]*100)}%"></i></div>`).join('');$('more').hidden=st.m!=='q'||!!st.sh;
  $('put').hidden=!st.had.length;$('had').hidden=!!st.sh||st.had.includes(s[0])||f.length<2;shelf(true);if(focus)$('en').focus({preventScroll:true})}
-$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;step(+b.dataset.k)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,id=path()[st.i];if(!MULTI.has(id))return step(k);
+ let l=picked(id);const o=Q[id][1];l=l.includes(k)?l.filter(v=>v!==k):alone(o[k])?[k]:[...l.filter(v=>!alone(o[v])),k].slice(0,MAX);st.a[id]=l.length?l:null;draw(false);$('opts').querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
 $('skip').onclick=()=>step(-1);
+$('next1').onclick=()=>step(st.a[path()[st.i]]);
 $('put').onclick=()=>{st.had=[];st.view=null;draw(true)};
 $('back').onclick=()=>{st.i--;draw(true)};
 $('edit').onclick=()=>{if(st.m==='x')st.m='c';st.i=0;st.view=null;draw(true)};
